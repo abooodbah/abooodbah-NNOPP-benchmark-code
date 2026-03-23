@@ -1,0 +1,68 @@
+{
+  "profile_id": "together_h100_sxm_task217_20260320_v1",
+  "validated_at": "2026-03-20T19:04:33-05:00",
+  "validated_by": "project_release",
+  "cluster_type": "slurm",
+  "cluster_target": "H100 80GB SXM reference cluster / 2-node review batch",
+  "validated_node_shape": {
+    "gpu_model": "NVIDIA H100 80GB HBM3",
+    "gpus_per_node": 8,
+    "interconnect": "NVLink intra-node, 8x 400 Gb/sec (4X NDR) InfiniBand HCAs per node"
+  },
+  "surfaces": {
+    "local_bandwidth": {
+      "status": "validated_strict",
+      "collector": "nvbandwidth",
+      "required_by_default": true,
+      "scope": "local_memory_and_intra_node_peer_bandwidth",
+      "validated_notes": [
+        "host_to_device_memcpy_ce and device_to_host_memcpy_ce produced numeric JSON output on a 1-GPU worker allocation",
+        "device_to_device_memcpy_write_ce and device_to_device_bidirectional_memcpy_write_ce produced numeric JSON output on a 2-GPU worker allocation"
+      ]
+    },
+    "fabric_inventory": {
+      "status": "validated_required",
+      "collectors": [
+        "nvidia-smi topo -m",
+        "ibv_devinfo -l",
+        "ibstat",
+        "/sys/class/infiniband/*/ports/*/rate"
+      ],
+      "required_by_default": true
+    },
+    "inter_node_fabric_counters": {
+      "status": "bounded_permission_blocked",
+      "collector": "perfquery",
+      "required_numeric": false,
+      "bounded_reason": "perfquery is installed but failed to open the UMAD port under a user worker shell."
+    },
+    "dcgm_counters": {
+      "status": "validated_optional",
+      "collectors": [
+        "nv-hostengine",
+        "dcgmi dmon"
+      ],
+      "required_by_default": false,
+      "validated_fields": [
+        "dram_active",
+        "pcie_tx_bytes",
+        "pcie_rx_bytes",
+        "nvlink_tx_bytes",
+        "nvlink_rx_bytes"
+      ]
+    },
+    "communication_isolation": {
+      "status": "validated_required",
+      "collector": "torch_profiler",
+      "required_by_default": true
+    },
+    "developer_profilers": {
+      "status": "absent",
+      "collectors": [
+        "nsys",
+        "nv-nsight-cu-cli"
+      ],
+      "required_by_default": false
+    }
+  }
+}

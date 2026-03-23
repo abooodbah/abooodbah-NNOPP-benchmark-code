@@ -1,0 +1,11 @@
+cff-version: 1.2.0
+message: "If you use this code bundle, cite the accompanying paper and replace the placeholder metadata below before publication."
+title: "NNoPP Benchmark Code Bundle"
+type: software
+version: 0.1.0
+authors:
+  - family-names: "Authors"
+    given-names: "NNoPP Benchmark"
+repository-code: "REPLACE_WITH_PUBLIC_REPOSITORY_URL"
+license: "REPLACE_WITH_LICENSE"
+abstract: "Public-safe code bundle for the NNoPP benchmark pipeline, including deterministic scoring, observed benchmark harness code, and judge-adapter utilities."

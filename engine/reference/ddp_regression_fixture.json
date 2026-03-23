@@ -1,0 +1,501 @@
+{
+  "packet_schema_version": "paper_packet_v1",
+  "paper_id": "ANCHOR-DDP-001",
+  "packet_id": "PACKET-ANCHOR-DDP-001",
+  "corpus_role": "anchor_case",
+  "corpus_split_policy": {
+    "exclude_from_model_training": false,
+    "exclude_from_model_dev": false,
+    "exclude_from_calibration": false,
+    "exclude_from_judge_training": false,
+    "annotation_visibility_of_historical_scores": "hidden"
+  },
+  "manifest_ref": {
+    "manifest_path": "corpus/focal/focal_manifest.csv",
+    "manifest_row_id": "ANCHOR-DDP-001"
+  },
+  "bibliography": {
+    "title": "PyTorch DistributedDataParallel case study",
+    "authors": [
+      "Anchor Case"
+    ],
+    "year": 2025,
+    "venue": "ApPLIED",
+    "publication_type": "invited_paper_case_study",
+    "doi": "10.1145/3743642.3743649",
+    "url": null,
+    "reference_number_in_source": null
+  },
+  "paper_profile": {
+    "model_family": "transformer_or_llm",
+    "task_family": [
+      "language_modeling"
+    ],
+    "application_domain": [
+      "nlp"
+    ],
+    "parallelism_type": [
+      "data_parallel"
+    ],
+    "parallelism_summary": "Synchronous data parallel training using PyTorch DistributedDataParallel coordinated through accelerate.",
+    "framework_stack": [
+      "PyTorch",
+      "accelerate"
+    ],
+    "code_artifact_mentions": [],
+    "open_source_status": "available"
+  },
+  "raw_extraction": {
+    "study_context": {
+      "source_artifacts": [
+        {
+          "source_kind": "invited_paper",
+          "path_or_citation": "3743642.3743649.pdf",
+          "evidence_mode": "literature"
+        }
+      ],
+      "baseline_definition": {
+        "baseline_type": "sequential",
+        "baseline_label": "1_gpu",
+        "baseline_runtime_seconds": 95.0,
+        "baseline_hardware": "single GPU",
+        "evidence_span_ids": [
+          "EVID-ANCHOR-DDP-001-001"
+        ],
+        "missing_data_flag": "not_missing"
+      },
+      "comparison_systems": [
+        "1 GPU baseline"
+      ],
+      "datasets": [
+        {
+          "dataset_name": "Anchor benchmark task",
+          "dataset_role": "training",
+          "dataset_scale": "fixed",
+          "evidence_span_ids": [
+            "EVID-ANCHOR-DDP-001-001"
+          ]
+        }
+      ],
+      "hardware_platform_mentions": [
+        {
+          "platform_label": "NVIDIA GPU",
+          "accelerator_type": "GPU",
+          "accelerator_count": 4,
+          "node_count": 1,
+          "interconnect": null,
+          "support_quality": "native",
+          "evidence_span_ids": [
+            "EVID-ANCHOR-DDP-001-002"
+          ]
+        }
+      ],
+      "software_stack_mentions": [
+        "PyTorch",
+        "accelerate"
+      ],
+      "deployment_scope": [
+        "single_node"
+      ],
+      "mode_indicator": "literature"
+    },
+    "scale_measurements": [
+      {
+        "scale_label": "1_gpu",
+        "processor_or_device_count": 1,
+        "node_count": 1,
+        "execution_time_seconds": 95.0,
+        "throughput_value": 100.0,
+        "speedup_vs_baseline": 1.0,
+        "strong_scaling_efficiency": 100.0,
+        "system_power_watts": 100.0,
+        "avg_memory_bandwidth_gbps": 100.0,
+        "evidence_mode": "literature",
+        "evidence_span_ids": [
+          "EVID-ANCHOR-DDP-001-003"
+        ]
+      },
+      {
+        "scale_label": "2_gpu",
+        "processor_or_device_count": 2,
+        "node_count": 1,
+        "execution_time_seconds": 46.1165048544,
+        "throughput_value": 206.0,
+        "speedup_vs_baseline": 2.06,
+        "strong_scaling_efficiency": 103.0,
+        "system_power_watts": 201.9607843137,
+        "avg_memory_bandwidth_gbps": 100.9803921569,
+        "evidence_mode": "literature",
+        "evidence_span_ids": [
+          "EVID-ANCHOR-DDP-001-004"
+        ]
+      },
+      {
+        "scale_label": "4_gpu",
+        "processor_or_device_count": 4,
+        "node_count": 1,
+        "execution_time_seconds": 26.3888888889,
+        "throughput_value": 360.0,
+        "speedup_vs_baseline": 3.6,
+        "strong_scaling_efficiency": 95.0,
+        "system_power_watts": 395.6043956044,
+        "avg_memory_bandwidth_gbps": 98.9010989011,
+        "evidence_mode": "literature",
+        "evidence_span_ids": [
+          "EVID-ANCHOR-DDP-001-005"
+        ]
+      }
+    ],
+    "criteria_evidence": {
+      "novelty": {
+        "criterion_name": "novelty",
+        "evidence_status": "observed",
+        "missing_data_flag": "not_missing",
+        "evidence_span_ids": [
+          "EVID-ANCHOR-DDP-001-006"
+        ],
+        "normalized_observations": [
+          "DDP is a standard parallelization primitive."
+        ],
+        "literature_mode_allowed": true,
+        "observed_mode_fields_needed": [],
+        "algorithmic_novelty_claim": {
+          "value": "no",
+          "evidence_span_ids": [
+            "EVID-ANCHOR-DDP-001-006"
+          ]
+        },
+        "conceptual_innovation_claim": {
+          "value": "no",
+          "evidence_span_ids": [
+            "EVID-ANCHOR-DDP-001-006"
+          ]
+        },
+        "design_originality_claim": {
+          "value": "no",
+          "evidence_span_ids": [
+            "EVID-ANCHOR-DDP-001-006"
+          ]
+        },
+        "field_impact_claim": {
+          "value": "yes",
+          "evidence_span_ids": [
+            "EVID-ANCHOR-DDP-001-006"
+          ]
+        },
+        "unmet_need_claim": {
+          "value": "no",
+          "evidence_span_ids": [
+            "EVID-ANCHOR-DDP-001-006"
+          ]
+        }
+      },
+      "portability": {
+        "criterion_name": "portability",
+        "evidence_status": "observed",
+        "missing_data_flag": "not_missing",
+        "evidence_span_ids": [
+          "EVID-ANCHOR-DDP-001-007"
+        ],
+        "normalized_observations": [
+          "The implementation is hardware agnostic but not uniformly optimized across targets."
+        ],
+        "literature_mode_allowed": true,
+        "observed_mode_fields_needed": [],
+        "platform_support": [
+          {
+            "platform_label": "CUDA GPU",
+            "support_quality": "native",
+            "performance_value": 1.0
+          },
+          {
+            "platform_label": "CPU",
+            "support_quality": "partial",
+            "performance_value": 0.33
+          },
+          {
+            "platform_label": "TPU",
+            "support_quality": "unsupported",
+            "performance_value": null
+          }
+        ],
+        "configuration_effort_notes": "Different targets require different launch expectations.",
+        "platform_coverage_score": null,
+        "performance_consistency_score": null,
+        "portability_index": null
+      },
+      "performance": {
+        "criterion_name": "performance",
+        "evidence_status": "observed",
+        "missing_data_flag": "not_missing",
+        "evidence_span_ids": [
+          "EVID-ANCHOR-DDP-001-008"
+        ],
+        "normalized_observations": [
+          "Published runtimes and DDP performance constants are available for 1, 2, and 4 GPUs."
+        ],
+        "literature_mode_allowed": true,
+        "observed_mode_fields_needed": [],
+        "baseline_ref": "1_gpu",
+        "reported_runtimes": [
+          {
+            "scale_label": "1_gpu",
+            "value": 95.0
+          },
+          {
+            "scale_label": "2_gpu",
+            "value": 46.1165048544
+          },
+          {
+            "scale_label": "4_gpu",
+            "value": 26.3888888889
+          }
+        ],
+        "reported_speedup_values": [
+          {
+            "scale_label": "2_gpu",
+            "value": 2.06
+          },
+          {
+            "scale_label": "4_gpu",
+            "value": 3.6
+          }
+        ],
+        "reported_efficiency_values": [
+          {
+            "scale_label": "2_gpu",
+            "value": 103.0
+          },
+          {
+            "scale_label": "4_gpu",
+            "value": 95.0
+          }
+        ],
+        "quality_target_or_accuracy_guardrail": "Same training objective across scales."
+      },
+      "scalability": {
+        "criterion_name": "scalability",
+        "evidence_status": "observed",
+        "missing_data_flag": "not_missing",
+        "evidence_span_ids": [
+          "EVID-ANCHOR-DDP-001-009"
+        ],
+        "normalized_observations": [
+          "Scale levels 1, 2, and 4 GPUs are published."
+        ],
+        "literature_mode_allowed": true,
+        "observed_mode_fields_needed": [],
+        "scale_levels_tested": [
+          "1_gpu",
+          "2_gpu",
+          "4_gpu"
+        ],
+        "strong_scaling_efficiency_by_scale": [
+          {
+            "scale_label": "1_gpu",
+            "processor_or_device_count": 1,
+            "value": 100.0
+          },
+          {
+            "scale_label": "2_gpu",
+            "processor_or_device_count": 2,
+            "value": 103.0
+          },
+          {
+            "scale_label": "4_gpu",
+            "processor_or_device_count": 4,
+            "value": 95.0
+          }
+        ],
+        "efficiency_trend_slope": null,
+        "scale_coverage_score": null,
+        "scalability_index": null
+      },
+      "complexity": {
+        "criterion_name": "complexity",
+        "evidence_status": "observed",
+        "missing_data_flag": "not_missing",
+        "evidence_span_ids": [
+          "EVID-ANCHOR-DDP-001-010"
+        ],
+        "normalized_observations": [
+          "The implementation uses a standard DDP wrapper and conventional tooling."
+        ],
+        "literature_mode_allowed": true,
+        "observed_mode_fields_needed": [],
+        "algorithmic_complexity_points": 1,
+        "implementation_complexity_points": 2,
+        "operational_complexity_points": 2,
+        "code_intrusiveness_note": "Wrapper-based integration",
+        "dependency_burden_note": "Standard PyTorch stack",
+        "configuration_overhead_note": "Minimal world-size settings",
+        "debuggability_note": "Traceable distributed execution"
+      },
+      "usefulness": {
+        "criterion_name": "usefulness",
+        "evidence_status": "observed",
+        "missing_data_flag": "not_missing",
+        "evidence_span_ids": [
+          "EVID-ANCHOR-DDP-001-011"
+        ],
+        "normalized_observations": [
+          "The method is broadly applicable and easy to adopt."
+        ],
+        "literature_mode_allowed": true,
+        "observed_mode_fields_needed": [],
+        "applicability_breadth": {
+          "value": "yes",
+          "evidence_span_ids": [
+            "EVID-ANCHOR-DDP-001-011"
+          ]
+        },
+        "generalizability": {
+          "value": "yes",
+          "evidence_span_ids": [
+            "EVID-ANCHOR-DDP-001-011"
+          ]
+        },
+        "real_world_relevance": {
+          "value": "yes",
+          "evidence_span_ids": [
+            "EVID-ANCHOR-DDP-001-011"
+          ]
+        },
+        "ease_of_adoption": {
+          "value": "yes",
+          "evidence_span_ids": [
+            "EVID-ANCHOR-DDP-001-011"
+          ]
+        },
+        "community_impact": {
+          "value": "yes",
+          "evidence_span_ids": [
+            "EVID-ANCHOR-DDP-001-011"
+          ]
+        }
+      },
+      "sustainability": {
+        "criterion_name": "sustainability",
+        "evidence_status": "observed",
+        "missing_data_flag": "not_missing",
+        "evidence_span_ids": [
+          "EVID-ANCHOR-DDP-001-012"
+        ],
+        "normalized_observations": [
+          "The invited paper reports explicit throughput, power, and memory-bandwidth evidence for 1, 2, and 4 GPUs."
+        ],
+        "literature_mode_allowed": true,
+        "observed_mode_fields_needed": [
+          "raw_extraction.scale_measurements[].system_power_watts",
+          "raw_extraction.scale_measurements[].avg_memory_bandwidth_gbps"
+        ],
+        "official_application_profile": "Fixed DDP benchmark task with reference throughput and memory requirements.",
+        "compute_rue": {
+          "scale_label": "1_gpu",
+          "value": 2.2
+        },
+        "memory_rue": {
+          "scale_label": "1_gpu",
+          "value": 28.9
+        },
+        "ppse": [
+          {
+            "scale_label": "2_gpu",
+            "value": 1.02
+          },
+          {
+            "scale_label": "4_gpu",
+            "value": 0.91
+          }
+        ],
+        "mbepr": [
+          {
+            "scale_label": "2_gpu",
+            "value": 0.5
+          },
+          {
+            "scale_label": "4_gpu",
+            "value": 0.25
+          }
+        ],
+        "power_measurements": [
+          {
+            "scale_label": "1_gpu",
+            "value": 100.0
+          },
+          {
+            "scale_label": "2_gpu",
+            "value": 201.9607843137
+          },
+          {
+            "scale_label": "4_gpu",
+            "value": 395.6043956044
+          }
+        ],
+        "memory_bandwidth_measurements": [
+          {
+            "scale_label": "1_gpu",
+            "value": 100.0
+          },
+          {
+            "scale_label": "2_gpu",
+            "value": 100.9803921569
+          },
+          {
+            "scale_label": "4_gpu",
+            "value": 98.9010989011
+          }
+        ]
+      }
+    },
+    "evidence_spans": [
+      {
+        "evidence_id": "EVID-ANCHOR-DDP-001-001",
+        "criterion_tags": [
+          "performance",
+          "scalability",
+          "sustainability"
+        ],
+        "source_kind": "invited_paper",
+        "source_locator": {
+          "page": 9,
+          "table": "Table 1"
+        },
+        "evidence_mode": "literature",
+        "claim_type": "baseline",
+        "normalized_excerpt": "Baseline and scaled runtime, power, and bandwidth measurements.",
+        "verbatim_excerpt": null,
+        "extractor_note": null
+      }
+    ]
+  },
+  "annotation_adjudication": {
+    "annotation_status": "not_started",
+    "human_annotations": [],
+    "adjudication": {}
+  },
+  "quarantined_comparison_metadata": {
+    "visibility": "hidden_from_annotators_and_models",
+    "access_policy": "comparison_only_non_gold"
+  },
+  "derived_views": {
+    "evidence_card_ref": null,
+    "last_card_exported_at": null,
+    "export_rules_version": "evidence_card_v1"
+  },
+  "provenance": {
+    "created_by": "project_release",
+    "created_at": "2026-03-17T00:00:00",
+    "updated_at": "2026-03-17T00:00:00",
+    "source_of_truth_order": [
+      "invited paper",
+      "adjudicated human annotations",
+      "deterministic metric code",
+      "model outputs",
+      "historical survey draft"
+    ],
+    "notes": [
+      "Regression fixture preserves the published 4-GPU efficiency constant even though the derived check yields 90%."
+    ]
+  }
+}

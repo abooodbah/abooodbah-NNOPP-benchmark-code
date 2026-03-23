@@ -1,0 +1,28 @@
+{
+  "required_fields": [
+    "failed_at",
+    "phase",
+    "error_class",
+    "error_message",
+    "traceback_text",
+    "runtime_backend",
+    "launcher_kind",
+    "stdout_log_ref",
+    "stderr_log_ref",
+    "context"
+  ],
+  "context_fields": [
+    "anchor_id",
+    "scale_label",
+    "trial_id",
+    "mode",
+    "node_count",
+    "pipeline_stages",
+    "pipeline_microbatches",
+    "tensor_parallel_degree"
+  ],
+  "notes": [
+    "This schema is used for both single-trial runtime failures and aggregate all-trials-failed summaries.",
+    "Failure records must preserve runtime-native PP failures and must not collapse back to a local placeholder explanation."
+  ]
+}

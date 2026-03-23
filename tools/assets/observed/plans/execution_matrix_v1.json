@@ -1,0 +1,367 @@
+{
+  "metadata": {
+    "version": "execution_matrix_v1",
+    "default_runtime_root": "results/observed/batch_v1",
+    "notes": [
+      "DeepSpeed is the default mature runtime for DDP and PP.",
+      "TP uses a declared torch.distributed tensor-parallel companion path until a stronger single-runtime TP stack is validated live.",
+      "The cross-node ladder now includes analytically clean equal-world-size comparison points at 4 and 8 GPUs before extending to 16 GPUs."
+    ]
+  },
+  "plans": {
+    "single_node_smoke": {
+      "defaults": {
+        "gpus_per_node": 8,
+        "cpus_per_task": 24,
+        "precision": "bf16",
+        "sampler_poll_ms": 250,
+        "dcgm_poll_ms": 250,
+        "telemetry_profile": "tools/assets/observed/telemetry/h100_sxm_capability_v1.json"
+      },
+      "configurations": [
+        {
+          "anchor_id": "ANCHOR-DP-MATURE",
+          "mode": "ddp",
+          "parallelism_type": "data_parallel",
+          "runtime_backend": "deepspeed",
+          "implementation_id": "observed_deepspeed_ddp_v1",
+          "deepspeed_template": "tools/assets/observed/deepspeed/ddp_zero0_bf16_template.json",
+          "topology_label": "single_node_h100_sxm",
+          "node_count": 1,
+          "scales": [1, 2],
+          "trial_count": 1,
+          "micro_batch_size": 8,
+          "warmup_steps": 2,
+          "measured_steps": 4
+        },
+        {
+          "anchor_id": "ANCHOR-TP-MATURE",
+          "mode": "tp",
+          "parallelism_type": "tensor_parallel",
+          "runtime_backend": "torch_tp",
+          "implementation_id": "observed_torch_tp_v1",
+          "topology_label": "single_node_h100_sxm",
+          "node_count": 1,
+          "scales": [1, 2],
+          "trial_count": 1,
+          "micro_batch_size": 8,
+          "warmup_steps": 2,
+          "measured_steps": 4
+        },
+        {
+          "anchor_id": "ANCHOR-PP-MATURE",
+          "mode": "pp",
+          "parallelism_type": "pipeline_parallel",
+          "runtime_backend": "deepspeed",
+          "implementation_id": "observed_deepspeed_pp_v1",
+          "deepspeed_template": "tools/assets/observed/deepspeed/pp_bf16_template.json",
+          "topology_label": "single_node_h100_sxm",
+          "node_count": 1,
+          "scales": [2],
+          "trial_count": 1,
+          "micro_batch_size": 8,
+          "pipeline_stages": 2,
+          "pipeline_microbatches": 4,
+          "warmup_steps": 2,
+          "measured_steps": 4
+        }
+      ]
+    },
+    "single_node_full": {
+      "defaults": {
+        "gpus_per_node": 8,
+        "cpus_per_task": 24,
+        "precision": "bf16",
+        "sampler_poll_ms": 250,
+        "dcgm_poll_ms": 250,
+        "telemetry_profile": "tools/assets/observed/telemetry/h100_sxm_capability_v1.json"
+      },
+      "configurations": [
+        {
+          "anchor_id": "ANCHOR-DP-MATURE",
+          "mode": "ddp",
+          "parallelism_type": "data_parallel",
+          "runtime_backend": "deepspeed",
+          "implementation_id": "observed_deepspeed_ddp_v1",
+          "deepspeed_template": "tools/assets/observed/deepspeed/ddp_zero0_bf16_template.json",
+          "topology_label": "single_node_h100_sxm",
+          "node_count": 1,
+          "scales": [1, 2, 4, 8],
+          "trial_count": 3,
+          "micro_batch_size": 8,
+          "warmup_steps": 3,
+          "measured_steps": 10
+        },
+        {
+          "anchor_id": "ANCHOR-TP-MATURE",
+          "mode": "tp",
+          "parallelism_type": "tensor_parallel",
+          "runtime_backend": "torch_tp",
+          "implementation_id": "observed_torch_tp_v1",
+          "topology_label": "single_node_h100_sxm",
+          "node_count": 1,
+          "scales": [1, 2, 4, 8],
+          "trial_count": 3,
+          "micro_batch_size": 8,
+          "warmup_steps": 3,
+          "measured_steps": 10
+        },
+        {
+          "anchor_id": "ANCHOR-PP-MATURE",
+          "mode": "pp",
+          "parallelism_type": "pipeline_parallel",
+          "runtime_backend": "deepspeed",
+          "implementation_id": "observed_deepspeed_pp_v1",
+          "deepspeed_template": "tools/assets/observed/deepspeed/pp_bf16_template.json",
+          "topology_label": "single_node_h100_sxm",
+          "node_count": 1,
+          "scales": [2],
+          "trial_count": 3,
+          "micro_batch_size": 8,
+          "pipeline_stages": 2,
+          "pipeline_microbatches": 4,
+          "warmup_steps": 3,
+          "measured_steps": 10
+        },
+        {
+          "anchor_id": "ANCHOR-PP-MATURE",
+          "mode": "pp",
+          "parallelism_type": "pipeline_parallel",
+          "runtime_backend": "deepspeed",
+          "implementation_id": "observed_deepspeed_pp_v1",
+          "deepspeed_template": "tools/assets/observed/deepspeed/pp_bf16_template.json",
+          "topology_label": "single_node_h100_sxm",
+          "node_count": 1,
+          "scales": [4],
+          "trial_count": 3,
+          "micro_batch_size": 8,
+          "pipeline_stages": 4,
+          "pipeline_microbatches": 8,
+          "warmup_steps": 3,
+          "measured_steps": 10
+        },
+        {
+          "anchor_id": "ANCHOR-PP-MATURE",
+          "mode": "pp",
+          "parallelism_type": "pipeline_parallel",
+          "runtime_backend": "deepspeed",
+          "implementation_id": "observed_deepspeed_pp_v1",
+          "deepspeed_template": "tools/assets/observed/deepspeed/pp_bf16_template.json",
+          "topology_label": "single_node_h100_sxm",
+          "node_count": 1,
+          "scales": [8],
+          "trial_count": 3,
+          "micro_batch_size": 8,
+          "pipeline_stages": 8,
+          "pipeline_microbatches": 16,
+          "warmup_steps": 3,
+          "measured_steps": 10
+        }
+      ]
+    },
+    "two_node_smoke": {
+      "defaults": {
+        "gpus_per_node": 8,
+        "cpus_per_task": 24,
+        "precision": "bf16",
+        "sampler_poll_ms": 250,
+        "dcgm_poll_ms": 250,
+        "telemetry_profile": "tools/assets/observed/telemetry/h100_sxm_capability_v1.json"
+      },
+      "configurations": [
+        {
+          "anchor_id": "ANCHOR-DP-MATURE",
+          "mode": "ddp",
+          "parallelism_type": "data_parallel",
+          "runtime_backend": "deepspeed",
+          "implementation_id": "observed_deepspeed_ddp_v1",
+          "deepspeed_template": "tools/assets/observed/deepspeed/ddp_zero0_bf16_template.json",
+          "topology_label": "two_node_h100_sxm",
+          "node_count": 2,
+          "scales": [4],
+          "trial_count": 1,
+          "micro_batch_size": 8,
+          "warmup_steps": 2,
+          "measured_steps": 4
+        },
+        {
+          "anchor_id": "ANCHOR-TP-MATURE",
+          "mode": "tp",
+          "parallelism_type": "tensor_parallel",
+          "runtime_backend": "torch_tp",
+          "implementation_id": "observed_torch_tp_v1",
+          "topology_label": "two_node_h100_sxm",
+          "node_count": 2,
+          "scales": [4],
+          "trial_count": 1,
+          "micro_batch_size": 8,
+          "warmup_steps": 2,
+          "measured_steps": 4
+        },
+        {
+          "anchor_id": "ANCHOR-PP-MATURE",
+          "mode": "pp",
+          "parallelism_type": "pipeline_parallel",
+          "runtime_backend": "deepspeed",
+          "implementation_id": "observed_deepspeed_pp_v1",
+          "deepspeed_template": "tools/assets/observed/deepspeed/pp_bf16_template.json",
+          "topology_label": "two_node_h100_sxm",
+          "node_count": 2,
+          "scales": [4],
+          "trial_count": 1,
+          "micro_batch_size": 8,
+          "pipeline_stages": 4,
+          "pipeline_microbatches": 8,
+          "warmup_steps": 2,
+          "measured_steps": 4
+        }
+      ]
+    },
+    "task222_single_node_proof": {
+      "defaults": {
+        "gpus_per_node": 8,
+        "cpus_per_task": 24,
+        "precision": "bf16",
+        "sampler_poll_ms": 250,
+        "dcgm_poll_ms": 250,
+        "telemetry_profile": "tools/assets/observed/telemetry/h100_sxm_capability_v1.json"
+      },
+      "configurations": [
+        {
+          "anchor_id": "ANCHOR-DP-MATURE",
+          "mode": "ddp",
+          "parallelism_type": "data_parallel",
+          "runtime_backend": "deepspeed",
+          "implementation_id": "observed_deepspeed_ddp_v1",
+          "deepspeed_template": "tools/assets/observed/deepspeed/ddp_zero0_bf16_template.json",
+          "topology_label": "single_node_h100_sxm",
+          "node_count": 1,
+          "scales": [1, 4],
+          "trial_count": 1,
+          "micro_batch_size": 8,
+          "warmup_steps": 2,
+          "measured_steps": 4
+        }
+      ]
+    },
+    "task222_two_node_proof": {
+      "defaults": {
+        "gpus_per_node": 8,
+        "cpus_per_task": 24,
+        "precision": "bf16",
+        "sampler_poll_ms": 250,
+        "dcgm_poll_ms": 250,
+        "telemetry_profile": "tools/assets/observed/telemetry/h100_sxm_capability_v1.json"
+      },
+      "configurations": [
+        {
+          "anchor_id": "ANCHOR-DP-MATURE",
+          "mode": "ddp",
+          "parallelism_type": "data_parallel",
+          "runtime_backend": "deepspeed",
+          "implementation_id": "observed_deepspeed_ddp_v1",
+          "deepspeed_template": "tools/assets/observed/deepspeed/ddp_zero0_bf16_template.json",
+          "topology_label": "two_node_h100_sxm",
+          "node_count": 2,
+          "scales": [4],
+          "trial_count": 1,
+          "micro_batch_size": 8,
+          "warmup_steps": 2,
+          "measured_steps": 4
+        }
+      ]
+    },
+    "two_node_full": {
+      "defaults": {
+        "gpus_per_node": 8,
+        "cpus_per_task": 24,
+        "precision": "bf16",
+        "sampler_poll_ms": 250,
+        "dcgm_poll_ms": 250,
+        "telemetry_profile": "tools/assets/observed/telemetry/h100_sxm_capability_v1.json"
+      },
+      "configurations": [
+        {
+          "anchor_id": "ANCHOR-DP-MATURE",
+          "mode": "ddp",
+          "parallelism_type": "data_parallel",
+          "runtime_backend": "deepspeed",
+          "implementation_id": "observed_deepspeed_ddp_v1",
+          "deepspeed_template": "tools/assets/observed/deepspeed/ddp_zero0_bf16_template.json",
+          "topology_label": "two_node_h100_sxm",
+          "node_count": 2,
+          "scales": [4, 8, 16],
+          "trial_count": 3,
+          "micro_batch_size": 8,
+          "warmup_steps": 3,
+          "measured_steps": 10
+        },
+        {
+          "anchor_id": "ANCHOR-TP-MATURE",
+          "mode": "tp",
+          "parallelism_type": "tensor_parallel",
+          "runtime_backend": "torch_tp",
+          "implementation_id": "observed_torch_tp_v1",
+          "topology_label": "two_node_h100_sxm",
+          "node_count": 2,
+          "scales": [4, 8, 16],
+          "trial_count": 3,
+          "micro_batch_size": 8,
+          "warmup_steps": 3,
+          "measured_steps": 10
+        },
+        {
+          "anchor_id": "ANCHOR-PP-MATURE",
+          "mode": "pp",
+          "parallelism_type": "pipeline_parallel",
+          "runtime_backend": "deepspeed",
+          "implementation_id": "observed_deepspeed_pp_v1",
+          "deepspeed_template": "tools/assets/observed/deepspeed/pp_bf16_template.json",
+          "topology_label": "two_node_h100_sxm",
+          "node_count": 2,
+          "scales": [4],
+          "trial_count": 3,
+          "micro_batch_size": 8,
+          "pipeline_stages": 4,
+          "pipeline_microbatches": 8,
+          "warmup_steps": 3,
+          "measured_steps": 10
+        },
+        {
+          "anchor_id": "ANCHOR-PP-MATURE",
+          "mode": "pp",
+          "parallelism_type": "pipeline_parallel",
+          "runtime_backend": "deepspeed",
+          "implementation_id": "observed_deepspeed_pp_v1",
+          "deepspeed_template": "tools/assets/observed/deepspeed/pp_bf16_template.json",
+          "topology_label": "two_node_h100_sxm",
+          "node_count": 2,
+          "scales": [8],
+          "trial_count": 3,
+          "micro_batch_size": 8,
+          "pipeline_stages": 8,
+          "pipeline_microbatches": 16,
+          "warmup_steps": 3,
+          "measured_steps": 10
+        },
+        {
+          "anchor_id": "ANCHOR-PP-MATURE",
+          "mode": "pp",
+          "parallelism_type": "pipeline_parallel",
+          "runtime_backend": "deepspeed",
+          "implementation_id": "observed_deepspeed_pp_v1",
+          "deepspeed_template": "tools/assets/observed/deepspeed/pp_bf16_template.json",
+          "topology_label": "two_node_h100_sxm",
+          "node_count": 2,
+          "scales": [16],
+          "trial_count": 3,
+          "micro_batch_size": 8,
+          "pipeline_stages": 8,
+          "pipeline_microbatches": 16,
+          "warmup_steps": 3,
+          "measured_steps": 10
+        }
+      ]
+    }
+  }
+}

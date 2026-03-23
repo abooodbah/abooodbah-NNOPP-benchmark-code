@@ -1,0 +1,107 @@
+{
+  "cases": [
+    {
+      "case_id": "observed_performance",
+      "criterion": "performance",
+      "expected_status": "observed",
+      "packet": {
+        "packet_schema_version": "paper_packet_v1",
+        "paper_id": "CASE-OBSERVED",
+        "raw_extraction": {
+          "study_context": {
+            "baseline_definition": {
+              "baseline_label": "1_gpu",
+              "baseline_runtime_seconds": 10.0
+            }
+          },
+          "scale_measurements": [
+            {
+              "scale_label": "1_gpu",
+              "processor_or_device_count": 1,
+              "execution_time_seconds": 10.0
+            },
+            {
+              "scale_label": "2_gpu",
+              "processor_or_device_count": 2,
+              "execution_time_seconds": 5.0
+            }
+          ],
+          "criteria_evidence": {
+            "performance": {
+              "criterion_name": "performance",
+              "evidence_status": "observed",
+              "missing_data_flag": "not_missing",
+              "evidence_span_ids": [
+                "CASE-OBSERVED-001"
+              ],
+              "normalized_observations": [],
+              "literature_mode_allowed": true,
+              "observed_mode_fields_needed": [],
+              "baseline_ref": "1_gpu"
+            }
+          }
+        }
+      }
+    },
+    {
+      "case_id": "partial_portability",
+      "criterion": "portability",
+      "expected_status": "partial",
+      "packet": {
+        "packet_schema_version": "paper_packet_v1",
+        "paper_id": "CASE-PARTIAL",
+        "raw_extraction": {
+          "scale_measurements": [],
+          "criteria_evidence": {
+            "portability": {
+              "criterion_name": "portability",
+              "evidence_status": "observed",
+              "missing_data_flag": "not_missing",
+              "evidence_span_ids": [
+                "CASE-PARTIAL-001"
+              ],
+              "normalized_observations": [],
+              "literature_mode_allowed": true,
+              "observed_mode_fields_needed": [],
+              "platform_support": [
+                {
+                  "platform_label": "CUDA GPU",
+                  "support_quality": "native"
+                },
+                {
+                  "platform_label": "CPU",
+                  "support_quality": "partial"
+                }
+              ]
+            }
+          }
+        }
+      }
+    },
+    {
+      "case_id": "unavailable_sustainability",
+      "criterion": "sustainability",
+      "expected_status": "unavailable",
+      "packet": {
+        "packet_schema_version": "paper_packet_v1",
+        "paper_id": "CASE-UNAVAILABLE",
+        "raw_extraction": {
+          "scale_measurements": [],
+          "criteria_evidence": {
+            "sustainability": {
+              "criterion_name": "sustainability",
+              "evidence_status": "unavailable",
+              "missing_data_flag": "requires_observed_run",
+              "evidence_span_ids": [],
+              "normalized_observations": [],
+              "literature_mode_allowed": false,
+              "observed_mode_fields_needed": [
+                "raw_extraction.scale_measurements[].system_power_watts"
+              ]
+            }
+          }
+        }
+      }
+    }
+  ]
+}

@@ -1,0 +1,6 @@
+torch==2.10.0
+transformers>=4.53.0
+peft>=0.17.0
+deepspeed>=0.18.8
+packaging>=24.0
+ninja>=1.11.0
