@@ -1,0 +1,91 @@
+{
+ "schema": "pvc_comm_bench_v1",
+ "world_size": 8,
+ "decomposition_ms": {
+  "compute_mean": 33.2,
+  "comm_mean": 17.41,
+  "opt_mean": 5.37,
+  "rows": [
+   {
+    "compute_ms": 34.197378903627396,
+    "comm_ms": 18.850572872906923,
+    "opt_ms": 6.291680037975311
+   },
+   {
+    "compute_ms": 32.50981401652098,
+    "comm_ms": 19.561692606657743,
+    "opt_ms": 5.374631844460964
+   },
+   {
+    "compute_ms": 33.19723904132843,
+    "comm_ms": 19.10290401428938,
+    "opt_ms": 5.205665249377489
+   },
+   {
+    "compute_ms": 35.280766896903515,
+    "comm_ms": 13.37028807029128,
+    "opt_ms": 5.192737095057964
+   },
+   {
+    "compute_ms": 33.48076995462179,
+    "comm_ms": 16.12003520131111,
+    "opt_ms": 5.047786980867386
+   },
+   {
+    "compute_ms": 32.376710791140795,
+    "comm_ms": 18.661996815353632,
+    "opt_ms": 4.9660722725093365
+   },
+   {
+    "compute_ms": 33.11582002788782,
+    "comm_ms": 17.59188389405608,
+    "opt_ms": 5.143729969859123
+   },
+   {
+    "compute_ms": 32.76566602289677,
+    "comm_ms": 18.192633986473083,
+    "opt_ms": 5.515553057193756
+   },
+   {
+    "compute_ms": 32.90460305288434,
+    "comm_ms": 14.79693129658699,
+    "opt_ms": 5.4701222106814384
+   },
+   {
+    "compute_ms": 32.14336419478059,
+    "comm_ms": 17.879363615065813,
+    "opt_ms": 5.5116768926382065
+   }
+  ]
+ },
+ "comm_share_unoverlapped": 0.311,
+ "allreduce_bus_bandwidth": [
+  {
+   "payload_mb": 1,
+   "time_ms": 0.5782518070191145,
+   "bus_bandwidth_gbps": 2.96
+  },
+  {
+   "payload_mb": 4,
+   "time_ms": 0.6841093767434359,
+   "bus_bandwidth_gbps": 9.99
+  },
+  {
+   "payload_mb": 16,
+   "time_ms": 0.49745417200028896,
+   "bus_bandwidth_gbps": 54.97
+  },
+  {
+   "payload_mb": 64,
+   "time_ms": 0.9503012057393789,
+   "bus_bandwidth_gbps": 115.1
+  },
+  {
+   "payload_mb": 256,
+   "time_ms": 3.350564371794462,
+   "bus_bandwidth_gbps": 130.58
+  }
+ ],
+ "peak_bus_bandwidth_gbps": 130.58,
+ "torch": "2.13.0+xpu"
+}

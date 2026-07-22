@@ -1,0 +1,187 @@
+{
+ "packet_schema_version": "paper_packet_v1",
+ "packet_id": "PACKET-ANCHOR-TP-PVC",
+ "paper_id": "ANCHOR-TP-PVC",
+ "corpus_role": "observed_anchor",
+ "bibliography": {
+  "title": "Observed anchor ANCHOR-TP-PVC (Intel Max 1550)",
+  "venue": "observed-mode execution",
+  "year": 2026,
+  "authors": [
+   "benchmark harness"
+  ],
+  "doi": null,
+  "publication_type": "measurement",
+  "url": null,
+  "reference_number_in_source": null
+ },
+ "paper_profile": {
+  "model_family": "transformer_or_llm",
+  "parallelism_type": [
+   "tensor_parallel"
+  ],
+  "parallelism_summary": "tensor_parallel anchor on Max 1550 tiles",
+  "task_family": [
+   "synthetic_trainstep"
+  ],
+  "framework_stack": [
+   "pytorch-2.13-xpu",
+   "oneCCL",
+   "torchrun"
+  ],
+  "application_domain": [
+   "benchmarking"
+  ],
+  "code_artifact_mentions": [
+   "pvc_anchor_bench.py"
+  ],
+  "open_source_status": "released"
+ },
+ "raw_extraction": {
+  "study_context": {
+   "baseline_definition": {
+    "baseline_label": "SCALE-1",
+    "baseline_runtime_seconds": 0.03451,
+    "description": "lowest-scale run under the shared contract"
+   },
+   "hardware_platform_mentions": [
+    "Intel Data Center GPU Max 1550"
+   ],
+   "software_stack_mentions": [
+    "torch 2.13.0+xpu",
+    "oneCCL 2022.0",
+    "xccl"
+   ],
+   "mode_indicator": "observed",
+   "datasets": [
+    "synthetic"
+   ],
+   "comparison_systems": [],
+   "deployment_scope": [
+    "single_node"
+   ],
+   "source_artifacts": [
+    "ladder_native"
+   ]
+  },
+  "evidence_spans": [
+   {
+    "evidence_id": "EVID-ANCHOR-TP-PVC-SCALE-1-SUMMARY",
+    "criterion_tags": [
+     "performance",
+     "scalability"
+    ],
+    "source_kind": "observed_run",
+    "evidence_mode": "observed",
+    "claim_type": "benchmark",
+    "normalized_excerpt": "SCALE-1: mean step time 34.51 ms, throughput 237357.6 tokens/s over 3 repeats."
+   },
+   {
+    "evidence_id": "EVID-ANCHOR-TP-PVC-PORTABILITY",
+    "criterion_tags": [
+     "portability"
+    ],
+    "source_kind": "observed_run",
+    "evidence_mode": "observed",
+    "claim_type": "support_quality",
+    "normalized_excerpt": "Native oneCCL required scrubbing system-injected FI_PROVIDER/CCL_ROOT and switching the Level Zero IPC exchange to sockets; point-to-point exchange modes (drmfd, pidfd) are unavailable on these nodes, and multi-node initialization fails under the Slurm PMI environment."
+   }
+  ],
+  "scale_measurements": [
+   {
+    "scale_label": "SCALE-1",
+    "processor_or_device_count": 1,
+    "execution_time_seconds": 0.03451,
+    "throughput_value": 237357.6,
+    "throughput_unit": "tokens_per_second",
+    "repeats": 3
+   }
+  ],
+  "criteria_evidence": {
+   "performance": {
+    "criterion_name": "performance",
+    "baseline_ref": "SCALE-1",
+    "evidence_span_ids": [
+     "EVID-ANCHOR-TP-PVC-SCALE-1-SUMMARY"
+    ],
+    "evidence_status": "observed",
+    "literature_mode_allowed": false,
+    "missing_data_flag": "not_missing",
+    "normalized_observations": [
+     "Observed ANCHOR-TP-PVC anchor captured runtime and throughput across 1 tile-ranks on one Max 1550 node."
+    ],
+    "observed_mode_fields_needed": [
+     "scale_measurements"
+    ],
+    "quality_target_or_accuracy_guardrail": "Synthetic transformer training-step benchmark with fixed seed, optimizer family, precision, and sequence length.",
+    "reported_runtimes": [],
+    "reported_speedup_values": [],
+    "reported_efficiency_values": []
+   },
+   "scalability": {
+    "criterion_name": "scalability",
+    "evidence_status": "unavailable",
+    "missing_data_flag": "not_measurable_with_available_tooling",
+    "evidence_span_ids": [],
+    "normalized_observations": [
+     "only one completed scale on this stack"
+    ]
+   },
+   "portability": {
+    "criterion_name": "portability",
+    "evidence_status": "partial",
+    "missing_data_flag": "not_missing",
+    "evidence_span_ids": [
+     "EVID-ANCHOR-TP-PVC-PORTABILITY"
+    ],
+    "platform_support": [
+     {
+      "platform_label": "Intel Data Center GPU Max 1550 (Stampede3 pvc)",
+      "support_quality": "partial",
+      "required_nondefault_changes": "Native oneCCL required scrubbing system-injected FI_PROVIDER/CCL_ROOT and switching the Level Zero IPC exchange to sockets; point-to-point exchange modes (drmfd, pidfd) are unavailable on these nodes, and multi-node initialization fails under the Slurm PMI environment.",
+      "result_status": "verified, success"
+     }
+    ],
+    "normalized_observations": [
+     "Native oneCCL required scrubbing system-injected FI_PROVIDER/CCL_ROOT and switching the Level Zero IPC exchange to sockets; point-to-point exchange modes (drmfd, pidfd) are unavailable on these nodes, and multi-node initialization fails under the Slurm PMI environment."
+    ]
+   },
+   "sustainability": {
+    "criterion_name": "sustainability",
+    "evidence_status": "unavailable",
+    "missing_data_flag": "not_measurable_with_available_tooling",
+    "evidence_span_ids": [],
+    "normalized_observations": [
+     "device power tooling (xpu-smi) absent on compute nodes"
+    ]
+   },
+   "novelty": {
+    "criterion_name": "novelty",
+    "evidence_status": "unavailable",
+    "missing_data_flag": "not_measurable_with_available_tooling",
+    "evidence_span_ids": [],
+    "normalized_observations": [
+     "not applicable to an executed anchor"
+    ]
+   },
+   "complexity": {
+    "criterion_name": "complexity",
+    "evidence_status": "unavailable",
+    "missing_data_flag": "not_measurable_with_available_tooling",
+    "evidence_span_ids": [],
+    "normalized_observations": [
+     "not applicable to an executed anchor"
+    ]
+   },
+   "usefulness": {
+    "criterion_name": "usefulness",
+    "evidence_status": "unavailable",
+    "missing_data_flag": "not_measurable_with_available_tooling",
+    "evidence_span_ids": [],
+    "normalized_observations": [
+     "not applicable to an executed anchor"
+    ]
+   }
+  }
+ }
+}

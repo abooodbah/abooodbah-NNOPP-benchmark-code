@@ -1,0 +1,29 @@
+{
+ "ANCHOR-DP-PVC": {
+  "novelty": "unavailable",
+  "portability": "partial",
+  "performance": "observed",
+  "scalability": "observed",
+  "complexity": "unavailable",
+  "usefulness": "unavailable",
+  "sustainability": "unavailable"
+ },
+ "ANCHOR-TP-PVC": {
+  "novelty": "unavailable",
+  "portability": "partial",
+  "performance": "unavailable",
+  "scalability": "unavailable",
+  "complexity": "unavailable",
+  "usefulness": "unavailable",
+  "sustainability": "unavailable"
+ },
+ "ANCHOR-PP-PVC": {
+  "novelty": "unavailable",
+  "portability": "partial",
+  "performance": "unavailable",
+  "scalability": "unavailable",
+  "complexity": "unavailable",
+  "usefulness": "unavailable",
+  "sustainability": "unavailable"
+ }
+}

@@ -1,0 +1,643 @@
+{
+ "pvc_max1550_native": {
+  "pvc_ddp_single_node_scale_1": {
+   "status": "completed",
+   "repeats": 3,
+   "paradigm": "ddp",
+   "world_size": 1,
+   "runtime_ms": {
+    "mean": 34.44,
+    "ci95_low": 33.88,
+    "ci95_high": 35.0
+   },
+   "throughput_tokens_per_s": {
+    "mean": 237869.1,
+    "ci95_low": 234011.5,
+    "ci95_high": 241726.6
+   },
+   "max_memory_bytes": 2254969856,
+   "power": {
+    "status": "tooling_unavailable"
+   }
+  },
+  "pvc_ddp_single_node_scale_2": {
+   "status": "completed",
+   "repeats": 3,
+   "paradigm": "ddp",
+   "world_size": 2,
+   "runtime_ms": {
+    "mean": 40.8,
+    "ci95_low": 40.33,
+    "ci95_high": 41.27
+   },
+   "throughput_tokens_per_s": {
+    "mean": 401655.8,
+    "ci95_low": 397064.2,
+    "ci95_high": 406247.4
+   },
+   "max_memory_bytes": 2362500096,
+   "power": {
+    "status": "tooling_unavailable"
+   }
+  },
+  "pvc_ddp_single_node_scale_4": {
+   "status": "completed",
+   "repeats": 3,
+   "paradigm": "ddp",
+   "world_size": 4,
+   "runtime_ms": {
+    "mean": 42.99,
+    "ci95_low": 42.55,
+    "ci95_high": 43.42
+   },
+   "throughput_tokens_per_s": {
+    "mean": 762444.4,
+    "ci95_low": 754905.7,
+    "ci95_high": 769983.2
+   },
+   "max_memory_bytes": 2362500096,
+   "power": {
+    "status": "tooling_unavailable"
+   }
+  },
+  "pvc_ddp_single_node_scale_8": {
+   "status": "completed",
+   "repeats": 3,
+   "paradigm": "ddp",
+   "world_size": 8,
+   "runtime_ms": {
+    "mean": 44.8,
+    "ci95_low": 44.15,
+    "ci95_high": 45.46
+   },
+   "throughput_tokens_per_s": {
+    "mean": 1463363.2,
+    "ci95_low": 1442289.1,
+    "ci95_high": 1484437.2
+   },
+   "max_memory_bytes": 2362500096,
+   "power": {
+    "status": "tooling_unavailable"
+   }
+  },
+  "pvc_tp_single_node_scale_1": {
+   "status": "completed",
+   "repeats": 3,
+   "paradigm": "tp",
+   "world_size": 1,
+   "runtime_ms": {
+    "mean": 34.51,
+    "ci95_low": 34.46,
+    "ci95_high": 34.57
+   },
+   "throughput_tokens_per_s": {
+    "mean": 237357.6,
+    "ci95_low": 236952.6,
+    "ci95_high": 237762.6
+   },
+   "max_memory_bytes": 2254969856,
+   "power": {
+    "status": "tooling_unavailable"
+   }
+  }
+ },
+ "pvc_max1550_gloo_fallback": {
+  "pvc_ddp_single_node_scale_1": {
+   "status": "completed",
+   "repeats": 3,
+   "paradigm": "ddp",
+   "world_size": 1,
+   "runtime_ms": {
+    "mean": 34.44,
+    "ci95_low": 34.36,
+    "ci95_high": 34.52
+   },
+   "throughput_tokens_per_s": {
+    "mean": 237863.3,
+    "ci95_low": 237289.9,
+    "ci95_high": 238436.6
+   },
+   "max_memory_bytes": 2254969856,
+   "power": {
+    "status": "tooling_unavailable"
+   }
+  },
+  "pvc_ddp_single_node_scale_2": {
+   "status": "completed",
+   "repeats": 3,
+   "paradigm": "ddp",
+   "world_size": 2,
+   "runtime_ms": {
+    "mean": 136.63,
+    "ci95_low": 115.82,
+    "ci95_high": 157.45
+   },
+   "throughput_tokens_per_s": {
+    "mean": 120320.1,
+    "ci95_low": 102266.0,
+    "ci95_high": 138374.2
+   },
+   "max_memory_bytes": 2254969856,
+   "power": {
+    "status": "tooling_unavailable"
+   }
+  },
+  "pvc_ddp_single_node_scale_4": {
+   "status": "completed",
+   "repeats": 3,
+   "paradigm": "ddp",
+   "world_size": 4,
+   "runtime_ms": {
+    "mean": 196.16,
+    "ci95_low": 181.82,
+    "ci95_high": 210.5
+   },
+   "throughput_tokens_per_s": {
+    "mean": 167179.4,
+    "ci95_low": 154839.1,
+    "ci95_high": 179519.6
+   },
+   "max_memory_bytes": 2254969856,
+   "power": {
+    "status": "tooling_unavailable"
+   }
+  },
+  "pvc_ddp_single_node_scale_8": {
+   "status": "completed",
+   "repeats": 3,
+   "paradigm": "ddp",
+   "world_size": 8,
+   "runtime_ms": {
+    "mean": 265.44,
+    "ci95_low": 247.4,
+    "ci95_high": 283.49
+   },
+   "throughput_tokens_per_s": {
+    "mean": 247145.5,
+    "ci95_low": 229967.7,
+    "ci95_high": 264323.4
+   },
+   "max_memory_bytes": 2254969856,
+   "power": {
+    "status": "tooling_unavailable"
+   }
+  },
+  "pvc_pp_single_node_scale_2": {
+   "status": "failed",
+   "failure_class": "runtime_exception",
+   "repeats": 0
+  },
+  "pvc_pp_single_node_scale_4": {
+   "status": "failed",
+   "failure_class": "runtime_exception",
+   "repeats": 0
+  },
+  "pvc_pp_single_node_scale_8": {
+   "status": "failed",
+   "failure_class": "runtime_exception",
+   "repeats": 0
+  },
+  "pvc_tp_single_node_scale_1": {
+   "status": "completed",
+   "repeats": 3,
+   "paradigm": "tp",
+   "world_size": 1,
+   "runtime_ms": {
+    "mean": 34.58,
+    "ci95_low": 34.48,
+    "ci95_high": 34.68
+   },
+   "throughput_tokens_per_s": {
+    "mean": 236910.8,
+    "ci95_low": 236214.9,
+    "ci95_high": 237606.8
+   },
+   "max_memory_bytes": 2254969856,
+   "power": {
+    "status": "tooling_unavailable"
+   }
+  },
+  "pvc_tp_single_node_scale_2": {
+   "status": "failed",
+   "failure_class": "runtime_exception",
+   "repeats": 0
+  },
+  "pvc_tp_single_node_scale_4": {
+   "status": "failed",
+   "failure_class": "runtime_exception",
+   "repeats": 0
+  },
+  "pvc_tp_single_node_scale_8": {
+   "status": "failed",
+   "failure_class": "runtime_exception",
+   "repeats": 0
+  }
+ },
+ "h100_sxm": {
+  "ddp_multi_node_scale_16": {
+   "runtime_ms": {
+    "ci95_high": 54.95,
+    "ci95_low": 48.32,
+    "mean": 51.63
+   },
+   "throughput_tokens_per_s": {
+    "ci95_high": 2756021.2,
+    "ci95_low": 2383525.6,
+    "mean": 2569773.4
+   },
+   "power_w_mean": 127.8
+  },
+  "ddp_multi_node_scale_4": {
+   "runtime_ms": {
+    "ci95_high": 31.17,
+    "ci95_low": 28.1,
+    "mean": 29.63
+   },
+   "throughput_tokens_per_s": {
+    "ci95_high": 1168514.9,
+    "ci95_low": 1058133.8,
+    "mean": 1113324.4
+   },
+   "power_w_mean": 100.1
+  },
+  "ddp_multi_node_scale_8": {
+   "runtime_ms": {
+    "ci95_high": 44.73,
+    "ci95_low": 32.56,
+    "mean": 38.64
+   },
+   "throughput_tokens_per_s": {
+    "ci95_high": 2009051.2,
+    "ci95_low": 1505888.2,
+    "mean": 1757469.7
+   },
+   "power_w_mean": 100.7
+  },
+  "ddp_single_node_scale_1": {
+   "runtime_ms": {
+    "ci95_high": 28.53,
+    "ci95_low": 27.33,
+    "mean": 27.93
+   },
+   "throughput_tokens_per_s": {
+    "ci95_high": 300367.8,
+    "ci95_low": 288081.3,
+    "mean": 294224.5
+   },
+   "power_w_mean": 121.8
+  },
+  "ddp_single_node_scale_2": {
+   "runtime_ms": {
+    "ci95_high": 32.54,
+    "ci95_low": 27.23,
+    "mean": 29.89
+   },
+   "throughput_tokens_per_s": {
+    "ci95_high": 603637.3,
+    "ci95_low": 506644.2,
+    "mean": 555140.8
+   },
+   "power_w_mean": 126.1
+  },
+  "ddp_single_node_scale_4": {
+   "runtime_ms": {
+    "ci95_high": 36.32,
+    "ci95_low": 31.6,
+    "mean": 33.96
+   },
+   "throughput_tokens_per_s": {
+    "ci95_high": 1046089.2,
+    "ci95_low": 933448.5,
+    "mean": 989768.9
+   },
+   "power_w_mean": 127.6
+  },
+  "ddp_single_node_scale_8": {
+   "runtime_ms": {
+    "ci95_high": 51.36,
+    "ci95_low": 47.9,
+    "mean": 49.63
+   },
+   "throughput_tokens_per_s": {
+    "ci95_high": 1374494.0,
+    "ci95_low": 1302682.5,
+    "mean": 1338588.2
+   },
+   "power_w_mean": 126.7
+  },
+  "pp_multi_node_scale_16": {
+   "runtime_ms": {
+    "ci95_high": 13.14,
+    "ci95_low": 12.48,
+    "mean": 12.81
+   },
+   "throughput_tokens_per_s": {
+    "ci95_high": 1312089.8,
+    "ci95_low": 1248814.2,
+    "mean": 1280452.0
+   },
+   "power_w_mean": 126.6
+  },
+  "pp_multi_node_scale_4": {
+   "runtime_ms": {
+    "ci95_high": 11.6,
+    "ci95_low": 11.37,
+    "mean": 11.49
+   },
+   "throughput_tokens_per_s": {
+    "ci95_high": 722502.6,
+    "ci95_low": 707618.4,
+    "mean": 715060.5
+   },
+   "power_w_mean": 100.5
+  },
+  "pp_multi_node_scale_8": {
+   "runtime_ms": {
+    "ci95_high": 12.86,
+    "ci95_low": 11.74,
+    "mean": 12.3
+   },
+   "throughput_tokens_per_s": {
+    "ci95_high": 696281.5,
+    "ci95_low": 640962.9,
+    "mean": 668622.2
+   },
+   "power_w_mean": 100.3
+  },
+  "pp_single_node_scale_2": {
+   "runtime_ms": {
+    "ci95_high": 12.84,
+    "ci95_low": 11.19,
+    "mean": 12.01
+   },
+   "throughput_tokens_per_s": {
+    "ci95_high": 731780.2,
+    "ci95_low": 638320.4,
+    "mean": 685050.3
+   },
+   "power_w_mean": 113.3
+  },
+  "pp_single_node_scale_4": {
+   "runtime_ms": {
+    "ci95_high": 11.62,
+    "ci95_low": 11.02,
+    "mean": 11.32
+   },
+   "throughput_tokens_per_s": {
+    "ci95_high": 743235.4,
+    "ci95_low": 705960.7,
+    "mean": 724598.0
+   },
+   "power_w_mean": 123.5
+  },
+  "pp_single_node_scale_8": {
+   "runtime_ms": {
+    "ci95_high": 12.1,
+    "ci95_low": 11.44,
+    "mean": 11.77
+   },
+   "throughput_tokens_per_s": {
+    "ci95_high": 716287.3,
+    "ci95_low": 678827.5,
+    "mean": 697557.4
+   },
+   "power_w_mean": 124.7
+  },
+  "tp_multi_node_scale_16": {
+   "runtime_ms": {
+    "ci95_high": 66.42,
+    "ci95_low": 62.93,
+    "mean": 64.67
+   },
+   "throughput_tokens_per_s": {
+    "ci95_high": 2130040.0,
+    "ci95_low": 1974681.4,
+    "mean": 2052360.7
+   },
+   "power_w_mean": 130.4
+  },
+  "tp_multi_node_scale_4": {
+   "runtime_ms": {
+    "ci95_high": 44.96,
+    "ci95_low": 42.87,
+    "mean": 43.92
+   },
+   "throughput_tokens_per_s": {
+    "ci95_high": 764001.7,
+    "ci95_low": 731599.7,
+    "mean": 747800.7
+   },
+   "power_w_mean": 101.5
+  },
+  "tp_multi_node_scale_8": {
+   "runtime_ms": {
+    "ci95_high": 46.84,
+    "ci95_low": 44.07,
+    "mean": 45.46
+   },
+   "throughput_tokens_per_s": {
+    "ci95_high": 1486737.4,
+    "ci95_low": 1409774.5,
+    "mean": 1448256.0
+   },
+   "power_w_mean": 102.4
+  },
+  "tp_single_node_scale_1": {
+   "runtime_ms": {
+    "ci95_high": 41.34,
+    "ci95_low": 37.77,
+    "mean": 39.55
+   },
+   "throughput_tokens_per_s": {
+    "ci95_high": 216691.5,
+    "ci95_low": 199996.6,
+    "mean": 208344.0
+   },
+   "power_w_mean": 123.9
+  },
+  "tp_single_node_scale_2": {
+   "runtime_ms": {
+    "ci95_high": 48.22,
+    "ci95_low": 42.34,
+    "mean": 45.28
+   },
+   "throughput_tokens_per_s": {
+    "ci95_high": 384472.4,
+    "ci95_low": 346667.3,
+    "mean": 365569.8
+   },
+   "power_w_mean": 128.4
+  },
+  "tp_single_node_scale_4": {
+   "runtime_ms": {
+    "ci95_high": 52.29,
+    "ci95_low": 43.85,
+    "mean": 48.07
+   },
+   "throughput_tokens_per_s": {
+    "ci95_high": 747885.1,
+    "ci95_low": 636192.2,
+    "mean": 692038.6
+   },
+   "power_w_mean": 130.2
+  },
+  "tp_single_node_scale_8": {
+   "runtime_ms": {
+    "ci95_high": 66.66,
+    "ci95_low": 60.38,
+    "mean": 63.52
+   },
+   "throughput_tokens_per_s": {
+    "ci95_high": 1098636.4,
+    "ci95_low": 992297.6,
+    "mean": 1045467.0
+   },
+   "power_w_mean": 130.4
+  }
+ },
+ "rtx5090_seq1024": {
+  "ddp_single_node_scale_1": {
+   "runtime_ms": {
+    "ci95_high": 132.1,
+    "ci95_low": 129.98,
+    "mean": 131.04
+   },
+   "throughput_tokens_per_s": {
+    "ci95_high": 63031.3,
+    "ci95_low": 62108.5,
+    "mean": 62569.9
+   },
+   "power_w_mean": 72.9
+  },
+  "ddp_single_node_scale_2": {
+   "runtime_ms": {
+    "ci95_high": 131.1,
+    "ci95_low": 129.42,
+    "mean": 130.26
+   },
+   "throughput_tokens_per_s": {
+    "ci95_high": 126606.3,
+    "ci95_low": 124975.7,
+    "mean": 125791.0
+   },
+   "power_w_mean": 75.9
+  },
+  "ddp_single_node_scale_4": {
+   "runtime_ms": {
+    "ci95_high": 134.95,
+    "ci95_low": 131.81,
+    "mean": 133.38
+   },
+   "throughput_tokens_per_s": {
+    "ci95_high": 248553.4,
+    "ci95_low": 243718.6,
+    "mean": 246136.0
+   },
+   "power_w_mean": 76.3
+  },
+  "ddp_single_node_scale_8": {
+   "runtime_ms": {
+    "ci95_high": 145.0,
+    "ci95_low": 136.07,
+    "mean": 140.54
+   },
+   "throughput_tokens_per_s": {
+    "ci95_high": 483462.7,
+    "ci95_low": 456797.8,
+    "mean": 470130.3
+   },
+   "power_w_mean": 77.6
+  },
+  "pp_single_node_scale_2": {
+   "runtime_ms": {
+    "ci95_high": 57.25,
+    "ci95_low": 54.59,
+    "mean": 55.92
+   },
+   "throughput_tokens_per_s": {
+    "ci95_high": 149872.1,
+    "ci95_low": 144133.2,
+    "mean": 147002.7
+   },
+   "power_w_mean": 75.5
+  },
+  "pp_single_node_scale_4": {
+   "runtime_ms": {
+    "ci95_high": 45.51,
+    "ci95_low": 39.16,
+    "mean": 42.34
+   },
+   "throughput_tokens_per_s": {
+    "ci95_high": 208746.2,
+    "ci95_low": 181993.9,
+    "mean": 195370.1
+   },
+   "power_w_mean": 78.5
+  },
+  "pp_single_node_scale_8": {
+   "runtime_ms": {
+    "ci95_high": 36.92,
+    "ci95_low": 29.98,
+    "mean": 33.45
+   },
+   "throughput_tokens_per_s": {
+    "ci95_high": 275552.8,
+    "ci95_low": 240545.2,
+    "mean": 258049.0
+   },
+   "power_w_mean": 79.3
+  },
+  "tp_single_node_scale_1": {
+   "runtime_ms": {
+    "ci95_high": 248.09,
+    "ci95_low": 243.92,
+    "mean": 246.01
+   },
+   "throughput_tokens_per_s": {
+    "ci95_high": 33581.8,
+    "ci95_low": 33083.0,
+    "mean": 33332.4
+   },
+   "power_w_mean": 70.9
+  },
+  "tp_single_node_scale_2": {
+   "runtime_ms": {
+    "ci95_high": 272.29,
+    "ci95_low": 266.6,
+    "mean": 269.45
+   },
+   "throughput_tokens_per_s": {
+    "ci95_high": 61410.7,
+    "ci95_low": 60393.8,
+    "mean": 60902.2
+   },
+   "power_w_mean": 74.9
+  },
+  "tp_single_node_scale_4": {
+   "runtime_ms": {
+    "ci95_high": 277.71,
+    "ci95_low": 267.18,
+    "mean": 272.45
+   },
+   "throughput_tokens_per_s": {
+    "ci95_high": 122654.5,
+    "ci95_low": 118324.4,
+    "mean": 120489.5
+   },
+   "power_w_mean": 78.0
+  },
+  "tp_single_node_scale_8": {
+   "runtime_ms": {
+    "ci95_high": 268.84,
+    "ci95_low": 263.38,
+    "mean": 266.11
+   },
+   "throughput_tokens_per_s": {
+    "ci95_high": 248750.6,
+    "ci95_low": 244015.3,
+    "mean": 246382.9
+   },
+   "power_w_mean": 76.9
+  }
+ }
+}

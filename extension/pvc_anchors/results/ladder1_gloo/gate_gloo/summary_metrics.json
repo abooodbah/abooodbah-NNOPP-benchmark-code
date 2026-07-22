@@ -1,0 +1,30 @@
+{
+ "schema": "pvc_anchor_summary_v1",
+ "config_id": "gate_gloo",
+ "repeat_id": "g01",
+ "paradigm": "ddp",
+ "world_size": 2,
+ "node_count": 1,
+ "step_time_ms": [
+  145.86245641112328,
+  136.29543501883745,
+  138.9353033155203
+ ],
+ "step_time_ms_mean": 140.36439824849367,
+ "throughput_tokens_per_s": [
+  112324.99714539689,
+  120209.45527438656,
+  117925.39123617952
+ ],
+ "throughput_tokens_per_s_mean": 116819.94788532099,
+ "tokens_per_step": 16384,
+ "loss_series": [
+  9.176730155944824,
+  9.171144485473633,
+  9.151314735412598
+ ],
+ "max_memory_bytes": 2254969856,
+ "power": {
+  "status": "absent"
+ }
+}

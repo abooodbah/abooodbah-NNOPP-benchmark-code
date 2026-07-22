@@ -1,0 +1,76 @@
+{
+ "evidence_card_version": "evidence_card_v1",
+ "card_id": "CARD-GT-TP-MULTI-PLAI-ERR_DUP_SCALE",
+ "paper_id": "GT-TP-MULTI-PLAI-ERR_DUP_SCALE",
+ "corpus_role": "ground_truth_probe",
+ "bibliographic_stub": {
+  "title": "Synthetic results card GT-TP-MULTI-PLAI-ERR_DUP_SCALE",
+  "year": 2026,
+  "venue": "ground-truth probe"
+ },
+ "study_stub": {
+  "model_family": "transformer_or_llm",
+  "parallelism_type": [
+   "tensor-parallel"
+  ],
+  "hardware_platform_mentions": [
+   "H100 SXM"
+  ]
+ },
+ "evidence_spans": [
+  {
+   "evidence_id": "EVID-GT-TP-MULTI-PLAI-ERR_DUP_SCALE-001",
+   "criterion_tags": [
+    "performance",
+    "scalability"
+   ],
+   "source_kind": "results_card",
+   "evidence_mode": "ground_truth_probe",
+   "claim_type": "benchmark",
+   "normalized_excerpt": "We evaluate tensor-parallel training on two H100 nodes."
+  },
+  {
+   "evidence_id": "EVID-GT-TP-MULTI-PLAI-ERR_DUP_SCALE-002",
+   "criterion_tags": [
+    "performance",
+    "scalability"
+   ],
+   "source_kind": "results_card",
+   "evidence_mode": "ground_truth_probe",
+   "claim_type": "benchmark",
+   "normalized_excerpt": "at 4 GPUs we measure 0.748 million tokens per second; at 8 GPUs we measure 1.448 million tokens per second; at 16 GPUs we measure 2.052 million tokens per second; at 16 GPUs we measure 2.421 million tokens per second."
+  },
+  {
+   "evidence_id": "EVID-GT-TP-MULTI-PLAI-ERR_DUP_SCALE-003",
+   "criterion_tags": [
+    "performance",
+    "scalability"
+   ],
+   "source_kind": "results_card",
+   "evidence_mode": "ground_truth_probe",
+   "claim_type": "benchmark",
+   "normalized_excerpt": "Relative to the 4-GPU configuration at 0.748 million tokens per second, the 16-GPU configuration at 2.421 million tokens per second corresponds to a 2.74x throughput gain."
+  },
+  {
+   "evidence_id": "EVID-GT-TP-MULTI-PLAI-ERR_DUP_SCALE-004",
+   "criterion_tags": [
+    "performance",
+    "scalability"
+   ],
+   "source_kind": "results_card",
+   "evidence_mode": "ground_truth_probe",
+   "claim_type": "benchmark",
+   "normalized_excerpt": "Mean step time at 16 GPUs is 64.67 ms.."
+  },
+  {
+   "evidence_id": "EVID-GT-TP-MULTI-PLAI-ERR_DUP_SCALE-PWR",
+   "criterion_tags": [
+    "sustainability"
+   ],
+   "source_kind": "results_card",
+   "evidence_mode": "ground_truth_probe",
+   "claim_type": "telemetry",
+   "normalized_excerpt": "Mean device power during the 16-GPU run was 130.4 W with peak GPU memory 1.53 GB."
+  }
+ ]
+}

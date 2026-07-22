@@ -1,0 +1,30 @@
+{
+ "schema": "pvc_anchor_summary_v1",
+ "config_id": "gate_tp2_drmfd",
+ "repeat_id": "g01",
+ "paradigm": "tp",
+ "world_size": 2,
+ "node_count": 1,
+ "step_time_ms": [
+  278.02435029298067,
+  217.58759580552578,
+  175.19889678806067
+ ],
+ "step_time_ms_mean": 223.60361429552236,
+ "throughput_tokens_per_s": [
+  58930.09005410721,
+  75298.4100005572,
+  93516.57059701603
+ ],
+ "throughput_tokens_per_s_mean": 75915.02355056014,
+ "tokens_per_step": 16384,
+ "loss_series": [
+  9.177128791809082,
+  9.171019554138184,
+  9.154142379760742
+ ],
+ "max_memory_bytes": 3631610880,
+ "power": {
+  "status": "absent"
+ }
+}

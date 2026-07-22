@@ -1,0 +1,94 @@
+{
+ "engine_version": "task005_reference_v1",
+ "packet_schema_version": "paper_packet_v1",
+ "paper_id": "ANCHOR-TP-PVC",
+ "criterion_results": {
+  "novelty": {
+   "criterion_name": "novelty",
+   "evidence_status": "unavailable",
+   "missing_data_flag": "not_measurable_with_available_tooling",
+   "evidence_span_ids": [],
+   "score_candidate": null,
+   "notes": []
+  },
+  "portability": {
+   "criterion_name": "portability",
+   "evidence_status": "partial",
+   "missing_data_flag": "not_missing",
+   "evidence_span_ids": [
+    "EVID-ANCHOR-TP-PVC-PORTABILITY"
+   ],
+   "score_candidate": {
+    "platform_coverage_score": 0.5,
+    "performance_consistency_score": null,
+    "mapped_candidate": null
+   },
+   "notes": []
+  },
+  "performance": {
+   "criterion_name": "performance",
+   "evidence_status": "unavailable",
+   "missing_data_flag": "not_missing",
+   "evidence_span_ids": [
+    "EVID-ANCHOR-TP-PVC-SCALE-1-SUMMARY"
+   ],
+   "score_candidate": null,
+   "notes": []
+  },
+  "scalability": {
+   "criterion_name": "scalability",
+   "evidence_status": "unavailable",
+   "missing_data_flag": "not_measurable_with_available_tooling",
+   "evidence_span_ids": [],
+   "score_candidate": {
+    "scale_levels_catalog": [
+     1,
+     2,
+     4,
+     8,
+     16,
+     32
+    ],
+    "tested_processor_counts": [
+     1
+    ],
+    "scale_coverage_score": 0.1667,
+    "efficiency_trend_slope": null,
+    "scalability_index_candidate": null,
+    "per_scale": [
+     {
+      "scale_label": "SCALE-1",
+      "processor_or_device_count": 1,
+      "chosen_efficiency_percent": 100.0,
+      "chosen_efficiency_ratio": 1.0
+     }
+    ]
+   },
+   "notes": []
+  },
+  "complexity": {
+   "criterion_name": "complexity",
+   "evidence_status": "unavailable",
+   "missing_data_flag": "not_measurable_with_available_tooling",
+   "evidence_span_ids": [],
+   "score_candidate": null,
+   "notes": []
+  },
+  "usefulness": {
+   "criterion_name": "usefulness",
+   "evidence_status": "unavailable",
+   "missing_data_flag": "not_measurable_with_available_tooling",
+   "evidence_span_ids": [],
+   "score_candidate": null,
+   "notes": []
+  },
+  "sustainability": {
+   "criterion_name": "sustainability",
+   "evidence_status": "unavailable",
+   "missing_data_flag": "not_measurable_with_available_tooling",
+   "evidence_span_ids": [],
+   "score_candidate": null,
+   "notes": []
+  }
+ }
+}

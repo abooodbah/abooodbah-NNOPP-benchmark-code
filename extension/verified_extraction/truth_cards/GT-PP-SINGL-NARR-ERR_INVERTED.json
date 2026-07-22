@@ -1,0 +1,54 @@
+{
+ "evidence_card_version": "evidence_card_v1",
+ "card_id": "CARD-GT-PP-SINGL-NARR-ERR_INVERTED",
+ "paper_id": "GT-PP-SINGL-NARR-ERR_INVERTED",
+ "corpus_role": "ground_truth_probe",
+ "bibliographic_stub": {
+  "title": "Synthetic results card GT-PP-SINGL-NARR-ERR_INVERTED",
+  "year": 2026,
+  "venue": "ground-truth probe"
+ },
+ "study_stub": {
+  "model_family": "transformer_or_llm",
+  "parallelism_type": [
+   "pipeline-parallel"
+  ],
+  "hardware_platform_mentions": [
+   "H100 SXM"
+  ]
+ },
+ "evidence_spans": [
+  {
+   "evidence_id": "EVID-GT-PP-SINGL-NARR-ERR_INVERTED-001",
+   "criterion_tags": [
+    "performance",
+    "scalability"
+   ],
+   "source_kind": "results_card",
+   "evidence_mode": "ground_truth_probe",
+   "claim_type": "benchmark",
+   "normalized_excerpt": "Scaling the pipeline-parallel configuration across a single H100 node raises throughput from 0.685 Mtok/s on 2 GPUs, then 0.725 Mtok/s on 4 GPUs, then 0.698 Mtok/s on 8 GPUs."
+  },
+  {
+   "evidence_id": "EVID-GT-PP-SINGL-NARR-ERR_INVERTED-002",
+   "criterion_tags": [
+    "performance",
+    "scalability"
+   ],
+   "source_kind": "results_card",
+   "evidence_mode": "ground_truth_probe",
+   "claim_type": "benchmark",
+   "normalized_excerpt": "The end-to-end gain over the 2-GPU baseline (0.685 Mtok/s) reaches 0.98x at 8 GPUs, where a training step takes 11.77 ms on average.."
+  },
+  {
+   "evidence_id": "EVID-GT-PP-SINGL-NARR-ERR_INVERTED-PWR",
+   "criterion_tags": [
+    "sustainability"
+   ],
+   "source_kind": "results_card",
+   "evidence_mode": "ground_truth_probe",
+   "claim_type": "telemetry",
+   "normalized_excerpt": "Mean device power during the 8-GPU run was 124.7 W with peak GPU memory 0.66 GB."
+  }
+ ]
+}

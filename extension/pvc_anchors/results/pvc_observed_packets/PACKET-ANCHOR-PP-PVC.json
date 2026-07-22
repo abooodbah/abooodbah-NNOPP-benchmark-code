@@ -1,0 +1,166 @@
+{
+ "packet_schema_version": "paper_packet_v1",
+ "packet_id": "PACKET-ANCHOR-PP-PVC",
+ "paper_id": "ANCHOR-PP-PVC",
+ "corpus_role": "observed_anchor",
+ "bibliography": {
+  "title": "Observed anchor ANCHOR-PP-PVC (Intel Max 1550)",
+  "venue": "observed-mode execution",
+  "year": 2026,
+  "authors": [
+   "benchmark harness"
+  ],
+  "doi": null,
+  "publication_type": "measurement",
+  "url": null,
+  "reference_number_in_source": null
+ },
+ "paper_profile": {
+  "model_family": "transformer_or_llm",
+  "parallelism_type": [
+   "pipeline_parallel"
+  ],
+  "parallelism_summary": "pipeline_parallel anchor on Max 1550 tiles",
+  "task_family": [
+   "synthetic_trainstep"
+  ],
+  "framework_stack": [
+   "pytorch-2.13-xpu",
+   "oneCCL",
+   "torchrun"
+  ],
+  "application_domain": [
+   "benchmarking"
+  ],
+  "code_artifact_mentions": [
+   "pvc_anchor_bench.py"
+  ],
+  "open_source_status": "released"
+ },
+ "raw_extraction": {
+  "study_context": {
+   "baseline_definition": {
+    "baseline_label": null,
+    "baseline_runtime_seconds": null,
+    "description": "lowest-scale run under the shared contract"
+   },
+   "hardware_platform_mentions": [
+    "Intel Data Center GPU Max 1550"
+   ],
+   "software_stack_mentions": [
+    "torch 2.13.0+xpu",
+    "oneCCL 2022.0",
+    "xccl"
+   ],
+   "mode_indicator": "observed",
+   "datasets": [
+    "synthetic"
+   ],
+   "comparison_systems": [],
+   "deployment_scope": [
+    "single_node"
+   ],
+   "source_artifacts": [
+    "ladder_native"
+   ]
+  },
+  "evidence_spans": [
+   {
+    "evidence_id": "EVID-ANCHOR-PP-PVC-FAILURE",
+    "criterion_tags": [
+     "portability"
+    ],
+    "source_kind": "observed_run",
+    "evidence_mode": "observed",
+    "claim_type": "failure",
+    "normalized_excerpt": "pipeline-parallel pt2pt requires drmfd or pidfd IPC exchange; both unavailable"
+   },
+   {
+    "evidence_id": "EVID-ANCHOR-PP-PVC-PORTABILITY",
+    "criterion_tags": [
+     "portability"
+    ],
+    "source_kind": "observed_run",
+    "evidence_mode": "observed",
+    "claim_type": "support_quality",
+    "normalized_excerpt": "Native oneCCL required scrubbing system-injected FI_PROVIDER/CCL_ROOT and switching the Level Zero IPC exchange to sockets; point-to-point exchange modes (drmfd, pidfd) are unavailable on these nodes, and multi-node initialization fails under the Slurm PMI environment."
+   }
+  ],
+  "scale_measurements": [],
+  "criteria_evidence": {
+   "performance": {
+    "criterion_name": "performance",
+    "evidence_status": "unavailable",
+    "missing_data_flag": "not_measurable_with_available_tooling",
+    "evidence_span_ids": [],
+    "normalized_observations": [
+     "pipeline-parallel pt2pt requires drmfd or pidfd IPC exchange; both unavailable"
+    ]
+   },
+   "scalability": {
+    "criterion_name": "scalability",
+    "evidence_status": "unavailable",
+    "missing_data_flag": "not_measurable_with_available_tooling",
+    "evidence_span_ids": [],
+    "normalized_observations": [
+     "pipeline-parallel pt2pt requires drmfd or pidfd IPC exchange; both unavailable"
+    ]
+   },
+   "portability": {
+    "criterion_name": "portability",
+    "evidence_status": "partial",
+    "missing_data_flag": "not_missing",
+    "evidence_span_ids": [
+     "EVID-ANCHOR-PP-PVC-PORTABILITY"
+    ],
+    "platform_support": [
+     {
+      "platform_label": "Intel Data Center GPU Max 1550 (Stampede3 pvc)",
+      "support_quality": "partial",
+      "required_nondefault_changes": "Native oneCCL required scrubbing system-injected FI_PROVIDER/CCL_ROOT and switching the Level Zero IPC exchange to sockets; point-to-point exchange modes (drmfd, pidfd) are unavailable on these nodes, and multi-node initialization fails under the Slurm PMI environment.",
+      "result_status": "unsupported"
+     }
+    ],
+    "normalized_observations": [
+     "Native oneCCL required scrubbing system-injected FI_PROVIDER/CCL_ROOT and switching the Level Zero IPC exchange to sockets; point-to-point exchange modes (drmfd, pidfd) are unavailable on these nodes, and multi-node initialization fails under the Slurm PMI environment."
+    ]
+   },
+   "sustainability": {
+    "criterion_name": "sustainability",
+    "evidence_status": "unavailable",
+    "missing_data_flag": "not_measurable_with_available_tooling",
+    "evidence_span_ids": [],
+    "normalized_observations": [
+     "device power tooling (xpu-smi) absent on compute nodes"
+    ]
+   },
+   "novelty": {
+    "criterion_name": "novelty",
+    "evidence_status": "unavailable",
+    "missing_data_flag": "not_measurable_with_available_tooling",
+    "evidence_span_ids": [],
+    "normalized_observations": [
+     "not applicable to an executed anchor"
+    ]
+   },
+   "complexity": {
+    "criterion_name": "complexity",
+    "evidence_status": "unavailable",
+    "missing_data_flag": "not_measurable_with_available_tooling",
+    "evidence_span_ids": [],
+    "normalized_observations": [
+     "not applicable to an executed anchor"
+    ]
+   },
+   "usefulness": {
+    "criterion_name": "usefulness",
+    "evidence_status": "unavailable",
+    "missing_data_flag": "not_measurable_with_available_tooling",
+    "evidence_span_ids": [],
+    "normalized_observations": [
+     "not applicable to an executed anchor"
+    ]
+   }
+  }
+ }
+}

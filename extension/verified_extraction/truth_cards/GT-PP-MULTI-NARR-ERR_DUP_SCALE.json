@@ -1,0 +1,54 @@
+{
+ "evidence_card_version": "evidence_card_v1",
+ "card_id": "CARD-GT-PP-MULTI-NARR-ERR_DUP_SCALE",
+ "paper_id": "GT-PP-MULTI-NARR-ERR_DUP_SCALE",
+ "corpus_role": "ground_truth_probe",
+ "bibliographic_stub": {
+  "title": "Synthetic results card GT-PP-MULTI-NARR-ERR_DUP_SCALE",
+  "year": 2026,
+  "venue": "ground-truth probe"
+ },
+ "study_stub": {
+  "model_family": "transformer_or_llm",
+  "parallelism_type": [
+   "pipeline-parallel"
+  ],
+  "hardware_platform_mentions": [
+   "H100 SXM"
+  ]
+ },
+ "evidence_spans": [
+  {
+   "evidence_id": "EVID-GT-PP-MULTI-NARR-ERR_DUP_SCALE-001",
+   "criterion_tags": [
+    "performance",
+    "scalability"
+   ],
+   "source_kind": "results_card",
+   "evidence_mode": "ground_truth_probe",
+   "claim_type": "benchmark",
+   "normalized_excerpt": "Scaling the pipeline-parallel configuration across two H100 nodes raises throughput from 0.715 Mtok/s on 4 GPUs, then 0.669 Mtok/s on 8 GPUs, then 1.28 Mtok/s on 16 GPUs, then 1.51 Mtok/s on 16 GPUs."
+  },
+  {
+   "evidence_id": "EVID-GT-PP-MULTI-NARR-ERR_DUP_SCALE-002",
+   "criterion_tags": [
+    "performance",
+    "scalability"
+   ],
+   "source_kind": "results_card",
+   "evidence_mode": "ground_truth_probe",
+   "claim_type": "benchmark",
+   "normalized_excerpt": "The end-to-end gain over the 4-GPU baseline (0.715 Mtok/s) reaches 1.79x at 16 GPUs, where a training step takes 12.81 ms on average.."
+  },
+  {
+   "evidence_id": "EVID-GT-PP-MULTI-NARR-ERR_DUP_SCALE-PWR",
+   "criterion_tags": [
+    "sustainability"
+   ],
+   "source_kind": "results_card",
+   "evidence_mode": "ground_truth_probe",
+   "claim_type": "telemetry",
+   "normalized_excerpt": "Mean device power during the 16-GPU run was 126.6 W with peak GPU memory 0.63 GB."
+  }
+ ]
+}

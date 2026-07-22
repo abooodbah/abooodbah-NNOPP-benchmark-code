@@ -1,0 +1,93 @@
+{
+ "schema": "pvc_anchor_run_v1",
+ "config_id": "pvc_tp_single_node_scale_8",
+ "repeat_id": "r02",
+ "paradigm": "tp",
+ "world_size": 8,
+ "node_count": 1,
+ "workload": {
+  "model": "TinyTransformerLM",
+  "vocab_size": 8192,
+  "hidden_size": 512,
+  "num_layers": 6,
+  "num_heads": 8,
+  "mlp_ratio": 4,
+  "seq_len": 1024,
+  "micro_batch_size": 8,
+  "global_batch_size": null,
+  "pipeline_stages": null,
+  "pipeline_microbatches": null,
+  "warmup_steps": 3,
+  "measured_steps": 10,
+  "precision": "bf16",
+  "seed": 17,
+  "learning_rate": 0.001,
+  "activation_checkpointing": "disabled"
+ },
+ "stack": {
+  "torch_version": "2.13.0+xpu",
+  "dist_backend": "gloo",
+  "runtime_backend_detail": null,
+  "python": "3.12.11",
+  "hostname": "c551-007.stampede3.tacc.utexas.edu"
+ },
+ "xpu_inventory": {
+  "device_count": 8,
+  "devices": [
+   {
+    "index": 0,
+    "name": "Intel(R) Data Center GPU Max 1550",
+    "total_memory_bytes": 68702699520
+   },
+   {
+    "index": 1,
+    "name": "Intel(R) Data Center GPU Max 1550",
+    "total_memory_bytes": 68702699520
+   },
+   {
+    "index": 2,
+    "name": "Intel(R) Data Center GPU Max 1550",
+    "total_memory_bytes": 68702699520
+   },
+   {
+    "index": 3,
+    "name": "Intel(R) Data Center GPU Max 1550",
+    "total_memory_bytes": 68702699520
+   },
+   {
+    "index": 4,
+    "name": "Intel(R) Data Center GPU Max 1550",
+    "total_memory_bytes": 68702699520
+   },
+   {
+    "index": 5,
+    "name": "Intel(R) Data Center GPU Max 1550",
+    "total_memory_bytes": 68702699520
+   },
+   {
+    "index": 6,
+    "name": "Intel(R) Data Center GPU Max 1550",
+    "total_memory_bytes": 68702699520
+   },
+   {
+    "index": 7,
+    "name": "Intel(R) Data Center GPU Max 1550",
+    "total_memory_bytes": 68702699520
+   }
+  ]
+ },
+ "env": {
+  "SLURM_JOB_ID": "3332862",
+  "SLURM_JOB_NODELIST": "c551-007",
+  "SLURM_NNODES": "1",
+  "SLURMD_NODENAME": "c551-007",
+  "CCL_ROOT": "/opt/intel/oneapi/ccl/2021.11",
+  "CCL_CONFIGURATION": "cpu_gpu_dpcpp",
+  "FI_PROVIDER": "opx",
+  "ZE_FLAT_DEVICE_HIERARCHY": "FLAT",
+  "TORCH_NCCL_ASYNC_ERROR_HANDLING": "1"
+ },
+ "started_at": "2026-07-21T14:32:49Z",
+ "finished_at": "2026-07-21T14:32:50Z",
+ "status": "failed"
+}

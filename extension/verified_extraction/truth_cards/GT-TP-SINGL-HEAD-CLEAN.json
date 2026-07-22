@@ -1,0 +1,65 @@
+{
+ "evidence_card_version": "evidence_card_v1",
+ "card_id": "CARD-GT-TP-SINGL-HEAD-CLEAN",
+ "paper_id": "GT-TP-SINGL-HEAD-CLEAN",
+ "corpus_role": "ground_truth_probe",
+ "bibliographic_stub": {
+  "title": "Synthetic results card GT-TP-SINGL-HEAD-CLEAN",
+  "year": 2026,
+  "venue": "ground-truth probe"
+ },
+ "study_stub": {
+  "model_family": "transformer_or_llm",
+  "parallelism_type": [
+   "tensor-parallel"
+  ],
+  "hardware_platform_mentions": [
+   "H100 SXM"
+  ]
+ },
+ "evidence_spans": [
+  {
+   "evidence_id": "EVID-GT-TP-SINGL-HEAD-CLEAN-001",
+   "criterion_tags": [
+    "performance",
+    "scalability"
+   ],
+   "source_kind": "results_card",
+   "evidence_mode": "ground_truth_probe",
+   "claim_type": "benchmark",
+   "normalized_excerpt": "Our tensor-parallel implementation delivers a 5.02x speedup on a single H100 node, reaching 1.045 million tokens per second at scale 8 versus 0.208 at scale 1."
+  },
+  {
+   "evidence_id": "EVID-GT-TP-SINGL-HEAD-CLEAN-002",
+   "criterion_tags": [
+    "performance",
+    "scalability"
+   ],
+   "source_kind": "results_card",
+   "evidence_mode": "ground_truth_probe",
+   "claim_type": "benchmark",
+   "normalized_excerpt": "Step latency stays at 63.52 ms."
+  },
+  {
+   "evidence_id": "EVID-GT-TP-SINGL-HEAD-CLEAN-003",
+   "criterion_tags": [
+    "performance",
+    "scalability"
+   ],
+   "source_kind": "results_card",
+   "evidence_mode": "ground_truth_probe",
+   "claim_type": "benchmark",
+   "normalized_excerpt": "at 1 GPUs we measure 0.208 million tokens per second; at 2 GPUs we measure 0.366 million tokens per second; at 4 GPUs we measure 0.692 million tokens per second; at 8 GPUs we measure 1.045 million tokens per second.."
+  },
+  {
+   "evidence_id": "EVID-GT-TP-SINGL-HEAD-CLEAN-PWR",
+   "criterion_tags": [
+    "sustainability"
+   ],
+   "source_kind": "results_card",
+   "evidence_mode": "ground_truth_probe",
+   "claim_type": "telemetry",
+   "normalized_excerpt": "Mean device power during the 8-GPU run was 130.4 W with peak GPU memory 1.56 GB."
+  }
+ ]
+}

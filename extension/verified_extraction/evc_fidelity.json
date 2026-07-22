@@ -1,0 +1,41 @@
+{
+ "clean": {
+  "perf_tp": 16,
+  "perf_fn": 1,
+  "perf_fp": 0,
+  "series_tp": 16,
+  "series_fn": 1,
+  "series_fp": 0
+ },
+ "planted": {
+  "arithmetic:ratio_vs_components": {
+   "caught": 18,
+   "survived": 0,
+   "n": 18
+  },
+  "arithmetic:direction_flip": {
+   "caught": 15,
+   "survived": 3,
+   "n": 18
+  },
+  "series:duplicate_scale": {
+   "caught": 16,
+   "survived": 0,
+   "n": 16
+  }
+ },
+ "llm_errors": 3,
+ "n_results": 72,
+ "n_labels": 72,
+ "summary": {
+  "perf_recall": 0.941,
+  "perf_precision": 1.0,
+  "series_recall": 0.941,
+  "series_precision": 1.0,
+  "catch_rates": {
+   "arithmetic:ratio_vs_components": 1.0,
+   "arithmetic:direction_flip": 0.833,
+   "series:duplicate_scale": 1.0
+  }
+ }
+}

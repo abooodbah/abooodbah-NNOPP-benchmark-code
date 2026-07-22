@@ -1,0 +1,286 @@
+{
+ "packet_schema_version": "paper_packet_v1",
+ "packet_id": "PACKET-ANCHOR-DP-PVC",
+ "paper_id": "ANCHOR-DP-PVC",
+ "corpus_role": "observed_anchor",
+ "bibliography": {
+  "title": "Observed anchor ANCHOR-DP-PVC (Intel Max 1550)",
+  "venue": "observed-mode execution",
+  "year": 2026,
+  "authors": [
+   "benchmark harness"
+  ],
+  "doi": null,
+  "publication_type": "measurement",
+  "url": null,
+  "reference_number_in_source": null
+ },
+ "paper_profile": {
+  "model_family": "transformer_or_llm",
+  "parallelism_type": [
+   "data_parallel"
+  ],
+  "parallelism_summary": "data_parallel anchor on Max 1550 tiles",
+  "task_family": [
+   "synthetic_trainstep"
+  ],
+  "framework_stack": [
+   "pytorch-2.13-xpu",
+   "oneCCL",
+   "torchrun"
+  ],
+  "application_domain": [
+   "benchmarking"
+  ],
+  "code_artifact_mentions": [
+   "pvc_anchor_bench.py"
+  ],
+  "open_source_status": "released"
+ },
+ "raw_extraction": {
+  "study_context": {
+   "baseline_definition": {
+    "baseline_label": "SCALE-1",
+    "baseline_runtime_seconds": 0.03444,
+    "description": "lowest-scale run under the shared contract"
+   },
+   "hardware_platform_mentions": [
+    "Intel Data Center GPU Max 1550"
+   ],
+   "software_stack_mentions": [
+    "torch 2.13.0+xpu",
+    "oneCCL 2022.0",
+    "xccl"
+   ],
+   "mode_indicator": "observed",
+   "datasets": [
+    "synthetic"
+   ],
+   "comparison_systems": [],
+   "deployment_scope": [
+    "single_node"
+   ],
+   "source_artifacts": [
+    "ladder_native"
+   ]
+  },
+  "evidence_spans": [
+   {
+    "evidence_id": "EVID-ANCHOR-DP-PVC-SCALE-1-SUMMARY",
+    "criterion_tags": [
+     "performance",
+     "scalability"
+    ],
+    "source_kind": "observed_run",
+    "evidence_mode": "observed",
+    "claim_type": "benchmark",
+    "normalized_excerpt": "SCALE-1: mean step time 34.44 ms, throughput 237869.1 tokens/s over 3 repeats."
+   },
+   {
+    "evidence_id": "EVID-ANCHOR-DP-PVC-SCALE-2-SUMMARY",
+    "criterion_tags": [
+     "performance",
+     "scalability"
+    ],
+    "source_kind": "observed_run",
+    "evidence_mode": "observed",
+    "claim_type": "benchmark",
+    "normalized_excerpt": "SCALE-2: mean step time 40.8 ms, throughput 401655.8 tokens/s over 3 repeats."
+   },
+   {
+    "evidence_id": "EVID-ANCHOR-DP-PVC-SCALE-4-SUMMARY",
+    "criterion_tags": [
+     "performance",
+     "scalability"
+    ],
+    "source_kind": "observed_run",
+    "evidence_mode": "observed",
+    "claim_type": "benchmark",
+    "normalized_excerpt": "SCALE-4: mean step time 42.99 ms, throughput 762444.4 tokens/s over 3 repeats."
+   },
+   {
+    "evidence_id": "EVID-ANCHOR-DP-PVC-SCALE-8-SUMMARY",
+    "criterion_tags": [
+     "performance",
+     "scalability"
+    ],
+    "source_kind": "observed_run",
+    "evidence_mode": "observed",
+    "claim_type": "benchmark",
+    "normalized_excerpt": "SCALE-8: mean step time 44.8 ms, throughput 1463363.2 tokens/s over 3 repeats."
+   },
+   {
+    "evidence_id": "EVID-ANCHOR-DP-PVC-PORTABILITY",
+    "criterion_tags": [
+     "portability"
+    ],
+    "source_kind": "observed_run",
+    "evidence_mode": "observed",
+    "claim_type": "support_quality",
+    "normalized_excerpt": "Native oneCCL required scrubbing system-injected FI_PROVIDER/CCL_ROOT and switching the Level Zero IPC exchange to sockets; point-to-point exchange modes (drmfd, pidfd) are unavailable on these nodes, and multi-node initialization fails under the Slurm PMI environment."
+   }
+  ],
+  "scale_measurements": [
+   {
+    "scale_label": "SCALE-1",
+    "processor_or_device_count": 1,
+    "execution_time_seconds": 0.03444,
+    "throughput_value": 237869.1,
+    "throughput_unit": "tokens_per_second",
+    "repeats": 3
+   },
+   {
+    "scale_label": "SCALE-2",
+    "processor_or_device_count": 2,
+    "execution_time_seconds": 0.040799999999999996,
+    "throughput_value": 401655.8,
+    "throughput_unit": "tokens_per_second",
+    "repeats": 3
+   },
+   {
+    "scale_label": "SCALE-4",
+    "processor_or_device_count": 4,
+    "execution_time_seconds": 0.04299,
+    "throughput_value": 762444.4,
+    "throughput_unit": "tokens_per_second",
+    "repeats": 3
+   },
+   {
+    "scale_label": "SCALE-8",
+    "processor_or_device_count": 8,
+    "execution_time_seconds": 0.0448,
+    "throughput_value": 1463363.2,
+    "throughput_unit": "tokens_per_second",
+    "repeats": 3
+   }
+  ],
+  "criteria_evidence": {
+   "performance": {
+    "criterion_name": "performance",
+    "baseline_ref": "SCALE-1",
+    "evidence_span_ids": [
+     "EVID-ANCHOR-DP-PVC-SCALE-1-SUMMARY",
+     "EVID-ANCHOR-DP-PVC-SCALE-2-SUMMARY",
+     "EVID-ANCHOR-DP-PVC-SCALE-4-SUMMARY",
+     "EVID-ANCHOR-DP-PVC-SCALE-8-SUMMARY"
+    ],
+    "evidence_status": "observed",
+    "literature_mode_allowed": false,
+    "missing_data_flag": "not_missing",
+    "normalized_observations": [
+     "Observed ANCHOR-DP-PVC anchor captured runtime and throughput across 1, 2, 4, 8 tile-ranks on one Max 1550 node."
+    ],
+    "observed_mode_fields_needed": [
+     "scale_measurements"
+    ],
+    "quality_target_or_accuracy_guardrail": "Synthetic transformer training-step benchmark with fixed seed, optimizer family, precision, and sequence length.",
+    "reported_runtimes": [],
+    "reported_speedup_values": [
+     {
+      "scale_label": "SCALE-2",
+      "value": 1.6885581187300074
+     },
+     {
+      "scale_label": "SCALE-4",
+      "value": 3.205310820110725
+     },
+     {
+      "scale_label": "SCALE-8",
+      "value": 6.15196845660071
+     }
+    ],
+    "reported_efficiency_values": [
+     {
+      "scale_label": "SCALE-2",
+      "value": 84.42790593650037
+     },
+     {
+      "scale_label": "SCALE-4",
+      "value": 80.13277050276812
+     },
+     {
+      "scale_label": "SCALE-8",
+      "value": 76.89960570750888
+     }
+    ]
+   },
+   "scalability": {
+    "criterion_name": "scalability",
+    "efficiency_trend_slope": -0.011909416325437575,
+    "efficiency_trend_summary": "Efficiency decreases moderately with tile count; the ladder retains 0.77 of linear scaling at eight ranks.",
+    "evidence_span_ids": [
+     "EVID-ANCHOR-DP-PVC-SCALE-1-SUMMARY",
+     "EVID-ANCHOR-DP-PVC-SCALE-2-SUMMARY",
+     "EVID-ANCHOR-DP-PVC-SCALE-4-SUMMARY",
+     "EVID-ANCHOR-DP-PVC-SCALE-8-SUMMARY"
+    ],
+    "evidence_status": "observed",
+    "literature_mode_allowed": false,
+    "missing_data_flag": "not_missing",
+    "normalized_observations": [
+     "ANCHOR-DP-PVC scale ladder completed across all planned one-node scales."
+    ],
+    "observed_mode_fields_needed": [
+     "strong_scaling_efficiency_by_scale"
+    ],
+    "scalability_index": null,
+    "scale_coverage_note": "one-node 1/2/4/8 tile ladder; multi-node unsupported on this stack"
+   },
+   "portability": {
+    "criterion_name": "portability",
+    "evidence_status": "partial",
+    "missing_data_flag": "not_missing",
+    "evidence_span_ids": [
+     "EVID-ANCHOR-DP-PVC-PORTABILITY"
+    ],
+    "platform_support": [
+     {
+      "platform_label": "Intel Data Center GPU Max 1550 (Stampede3 pvc)",
+      "support_quality": "partial",
+      "required_nondefault_changes": "Native oneCCL required scrubbing system-injected FI_PROVIDER/CCL_ROOT and switching the Level Zero IPC exchange to sockets; point-to-point exchange modes (drmfd, pidfd) are unavailable on these nodes, and multi-node initialization fails under the Slurm PMI environment.",
+      "result_status": "verified, success"
+     }
+    ],
+    "normalized_observations": [
+     "Native oneCCL required scrubbing system-injected FI_PROVIDER/CCL_ROOT and switching the Level Zero IPC exchange to sockets; point-to-point exchange modes (drmfd, pidfd) are unavailable on these nodes, and multi-node initialization fails under the Slurm PMI environment."
+    ]
+   },
+   "sustainability": {
+    "criterion_name": "sustainability",
+    "evidence_status": "unavailable",
+    "missing_data_flag": "not_measurable_with_available_tooling",
+    "evidence_span_ids": [],
+    "normalized_observations": [
+     "device power tooling (xpu-smi) absent on compute nodes"
+    ]
+   },
+   "novelty": {
+    "criterion_name": "novelty",
+    "evidence_status": "unavailable",
+    "missing_data_flag": "not_measurable_with_available_tooling",
+    "evidence_span_ids": [],
+    "normalized_observations": [
+     "not applicable to an executed anchor"
+    ]
+   },
+   "complexity": {
+    "criterion_name": "complexity",
+    "evidence_status": "unavailable",
+    "missing_data_flag": "not_measurable_with_available_tooling",
+    "evidence_span_ids": [],
+    "normalized_observations": [
+     "not applicable to an executed anchor"
+    ]
+   },
+   "usefulness": {
+    "criterion_name": "usefulness",
+    "evidence_status": "unavailable",
+    "missing_data_flag": "not_measurable_with_available_tooling",
+    "evidence_span_ids": [],
+    "normalized_observations": [
+     "not applicable to an executed anchor"
+    ]
+   }
+  }
+ }
+}

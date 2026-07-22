@@ -1,0 +1,54 @@
+{
+ "evidence_card_version": "evidence_card_v1",
+ "card_id": "CARD-GT-TP-MULTI-NARR-ERR_INVERTED",
+ "paper_id": "GT-TP-MULTI-NARR-ERR_INVERTED",
+ "corpus_role": "ground_truth_probe",
+ "bibliographic_stub": {
+  "title": "Synthetic results card GT-TP-MULTI-NARR-ERR_INVERTED",
+  "year": 2026,
+  "venue": "ground-truth probe"
+ },
+ "study_stub": {
+  "model_family": "transformer_or_llm",
+  "parallelism_type": [
+   "tensor-parallel"
+  ],
+  "hardware_platform_mentions": [
+   "H100 SXM"
+  ]
+ },
+ "evidence_spans": [
+  {
+   "evidence_id": "EVID-GT-TP-MULTI-NARR-ERR_INVERTED-001",
+   "criterion_tags": [
+    "performance",
+    "scalability"
+   ],
+   "source_kind": "results_card",
+   "evidence_mode": "ground_truth_probe",
+   "claim_type": "benchmark",
+   "normalized_excerpt": "Scaling the tensor-parallel configuration across two H100 nodes raises throughput from 0.748 Mtok/s on 4 GPUs, then 1.448 Mtok/s on 8 GPUs, then 2.052 Mtok/s on 16 GPUs."
+  },
+  {
+   "evidence_id": "EVID-GT-TP-MULTI-NARR-ERR_INVERTED-002",
+   "criterion_tags": [
+    "performance",
+    "scalability"
+   ],
+   "source_kind": "results_card",
+   "evidence_mode": "ground_truth_probe",
+   "claim_type": "benchmark",
+   "normalized_excerpt": "The end-to-end gain over the 4-GPU baseline (0.748 Mtok/s) reaches 0.36x at 16 GPUs, where a training step takes 64.67 ms on average.."
+  },
+  {
+   "evidence_id": "EVID-GT-TP-MULTI-NARR-ERR_INVERTED-PWR",
+   "criterion_tags": [
+    "sustainability"
+   ],
+   "source_kind": "results_card",
+   "evidence_mode": "ground_truth_probe",
+   "claim_type": "telemetry",
+   "normalized_excerpt": "Mean device power during the 16-GPU run was 130.4 W with peak GPU memory 1.53 GB."
+  }
+ ]
+}

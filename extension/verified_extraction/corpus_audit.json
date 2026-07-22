@@ -1,0 +1,311 @@
+{
+ "n_papers": 92,
+ "llm_errors": [
+  "AUX-048"
+ ],
+ "accepted_records_by_type": {
+  "perf_comparator": 20,
+  "port_support": 5,
+  "scal_series": 3
+ },
+ "papers_with_verified_evidence": {
+  "perf_comparator": [
+   "AUX-001",
+   "AUX-005",
+   "AUX-006",
+   "AUX-008",
+   "AUX-017",
+   "AUX-023",
+   "AUX-028",
+   "AUX-041",
+   "AUX-042",
+   "AUX-056",
+   "FOCAL-004",
+   "FOCAL-008",
+   "FOCAL-016",
+   "FOCAL-023"
+  ],
+  "scal_series": [
+   "AUX-055",
+   "FOCAL-008"
+  ],
+  "port_support": [
+   "AUX-006",
+   "FOCAL-008",
+   "FOCAL-015",
+   "FOCAL-016",
+   "FOCAL-026"
+  ],
+  "sust_telemetry": []
+ },
+ "papers_with_verified_counts": {
+  "perf_comparator": 14,
+  "scal_series": 2,
+  "port_support": 5,
+  "sust_telemetry": 0
+ },
+ "rule_based_baseline": {
+  "performance_scoreable": 0,
+  "sustainability_scoreable": 0,
+  "note": "deterministic literature pass: performance and sustainability unavailable for all 92 papers under the typed-field rule"
+ },
+ "rejection_reason_distribution": {
+  "ungrounded": 14,
+  "unknown_evidence_ids": 6,
+  "no_numeric_content": 4,
+  "platform_not_in_spans": 4,
+  "bad_metric": 1
+ },
+ "auditable_comparison_rows": [
+  {
+   "paper_id": "AUX-001",
+   "baseline_label": "single-node",
+   "treatment_label": "HyPar-Flow",
+   "speedup": 481,
+   "scale_label": null,
+   "hardware_label": null,
+   "metric": "speedup",
+   "evidence_ids": [
+    "EVID-AUX-001-016"
+   ]
+  },
+  {
+   "paper_id": "AUX-008",
+   "baseline_label": "CPU",
+   "treatment_label": "EIE",
+   "speedup": 189,
+   "scale_label": null,
+   "hardware_label": "CPU",
+   "metric": "speedup",
+   "evidence_ids": [
+    "EVID-AUX-008-004",
+    "EVID-AUX-008-010"
+   ]
+  },
+  {
+   "paper_id": "AUX-001",
+   "baseline_label": "Horovod-based data-parallel training",
+   "treatment_label": "HyPar-Flow",
+   "speedup": 110,
+   "scale_label": null,
+   "hardware_label": null,
+   "metric": "speedup",
+   "evidence_ids": [
+    "EVID-AUX-001-015"
+   ]
+  },
+  {
+   "paper_id": "FOCAL-004",
+   "baseline_label": "single thread",
+   "treatment_label": "Xeon Phi",
+   "speedup": 103,
+   "scale_label": null,
+   "hardware_label": "Xeon Phi",
+   "metric": "speedup",
+   "evidence_ids": [
+    "EVID-FOCAL-004-016",
+    "EVID-FOCAL-004-017",
+    "EVID-FOCAL-004-018"
+   ]
+  },
+  {
+   "paper_id": "AUX-056",
+   "baseline_label": "1 node",
+   "treatment_label": "80 nodes",
+   "speedup": 54,
+   "scale_label": "80 nodes",
+   "hardware_label": null,
+   "metric": "speedup",
+   "evidence_ids": [
+    "EVID-AUX-056-021"
+   ]
+  },
+  {
+   "paper_id": "FOCAL-016",
+   "baseline_label": "Tesla V100 GPU",
+   "treatment_label": "Spatial Accelerator",
+   "speedup": 30,
+   "scale_label": null,
+   "hardware_label": "Stratix 10 FPGA",
+   "metric": "speedup",
+   "evidence_ids": [
+    "EVID-FOCAL-016-013"
+   ]
+  },
+  {
+   "paper_id": "AUX-028",
+   "baseline_label": "ARM Cortex-A9 CPU",
+   "treatment_label": "Sparse LSTM on FPGA",
+   "speedup": 21,
+   "scale_label": null,
+   "hardware_label": "FPGA",
+   "metric": "speedup",
+   "evidence_ids": [
+    "EVID-AUX-028-007"
+   ]
+  },
+  {
+   "paper_id": "AUX-008",
+   "baseline_label": "GPU",
+   "treatment_label": "EIE",
+   "speedup": 13,
+   "scale_label": null,
+   "hardware_label": "GPU",
+   "metric": "speedup",
+   "evidence_ids": [
+    "EVID-AUX-008-004",
+    "EVID-AUX-008-010"
+   ]
+  },
+  {
+   "paper_id": "AUX-006",
+   "baseline_label": "traditional speech applications",
+   "treatment_label": "Deep Gradient Compression",
+   "speedup": 10,
+   "scale_label": null,
+   "hardware_label": null,
+   "metric": "speedup",
+   "evidence_ids": [
+    "EVID-AUX-006-011"
+   ]
+  },
+  {
+   "paper_id": "AUX-023",
+   "baseline_label": "unstructured sparsity",
+   "treatment_label": "block-sparse format",
+   "speedup": 8,
+   "scale_label": null,
+   "hardware_label": "V100 GPU",
+   "metric": "throughput",
+   "evidence_ids": [
+    "EVID-AUX-023-007",
+    "EVID-AUX-023-009",
+    "EVID-AUX-023-005",
+    "EVID-AUX-023-001"
+   ]
+  },
+  {
+   "paper_id": "AUX-056",
+   "baseline_label": "1 GPU",
+   "treatment_label": "8 GPUs",
+   "speedup": 6.25,
+   "scale_label": "8 GPUs",
+   "hardware_label": null,
+   "metric": "speedup",
+   "evidence_ids": [
+    "EVID-AUX-056-019"
+   ]
+  },
+  {
+   "paper_id": "FOCAL-008",
+   "baseline_label": "1 GPU",
+   "treatment_label": "8 GPUs",
+   "speedup": 5.17,
+   "scale_label": "8 GPUs",
+   "hardware_label": "NVIDIA Tesla V100",
+   "metric": "speedup",
+   "evidence_ids": [
+    "EVID-FOCAL-008-016"
+   ]
+  },
+  {
+   "paper_id": "FOCAL-023",
+   "baseline_label": "data-parallel training",
+   "treatment_label": "PipeDream",
+   "speedup": 5.0,
+   "scale_label": null,
+   "hardware_label": null,
+   "metric": "speedup",
+   "evidence_ids": [
+    "EVID-FOCAL-023-012"
+   ]
+  },
+  {
+   "paper_id": "AUX-056",
+   "baseline_label": "TensorFlow framework",
+   "treatment_label": "paper's method",
+   "speedup": 3.94,
+   "scale_label": null,
+   "hardware_label": null,
+   "metric": "speedup",
+   "evidence_ids": [
+    "EVID-AUX-056-008"
+   ]
+  },
+  {
+   "paper_id": "AUX-005",
+   "baseline_label": "original network",
+   "treatment_label": "compressed network",
+   "speedup": 3,
+   "scale_label": null,
+   "hardware_label": "CPU",
+   "metric": "speedup",
+   "evidence_ids": [
+    "EVID-AUX-005-006"
+   ]
+  },
+  {
+   "paper_id": "AUX-028",
+   "baseline_label": "Core i7 5930k CPU",
+   "treatment_label": "Sparse LSTM on FPGA",
+   "speedup": 3,
+   "scale_label": null,
+   "hardware_label": "FPGA",
+   "metric": "speedup",
+   "evidence_ids": [
+    "EVID-AUX-028-005"
+   ]
+  },
+  {
+   "paper_id": "AUX-042",
+   "baseline_label": "training and zero redundancy optimizer",
+   "treatment_label": "Colossal-AI system",
+   "speedup": 2.76,
+   "scale_label": "8 GPUs",
+   "hardware_label": "NVIDIA A100",
+   "metric": "speedup",
+   "evidence_ids": [
+    "EVID-AUX-042-011",
+    "EVID-AUX-042-012",
+    "EVID-AUX-042-016",
+    "EVID-AUX-042-006"
+   ]
+  },
+  {
+   "paper_id": "AUX-017",
+   "baseline_label": "single core",
+   "treatment_label": "4 cores",
+   "speedup": 2.2,
+   "scale_label": "4 cores",
+   "hardware_label": "CPU platform",
+   "metric": "speedup",
+   "evidence_ids": [
+    "EVID-AUX-017-014"
+   ]
+  },
+  {
+   "paper_id": "FOCAL-016",
+   "baseline_label": "Tesla V100 GPU",
+   "treatment_label": "Spatial Accelerator",
+   "speedup": 2,
+   "scale_label": null,
+   "hardware_label": "Stratix 10 FPGA",
+   "metric": "speedup",
+   "evidence_ids": [
+    "EVID-FOCAL-016-003"
+   ]
+  },
+  {
+   "paper_id": "AUX-041",
+   "baseline_label": "eager-sync",
+   "treatment_label": "Chimera (eagersyncopt)",
+   "speedup": 1.09,
+   "scale_label": "64 nodes",
+   "hardware_label": null,
+   "metric": "speedup",
+   "evidence_ids": [
+    "EVID-AUX-041-020"
+   ]
+  }
+ ]
+}

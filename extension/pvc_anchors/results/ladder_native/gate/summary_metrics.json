@@ -1,0 +1,30 @@
+{
+ "schema": "pvc_anchor_summary_v1",
+ "config_id": "gate_native",
+ "repeat_id": "g01",
+ "paradigm": "ddp",
+ "world_size": 2,
+ "node_count": 1,
+ "step_time_ms": [
+  97.93254919350147,
+  40.930239483714104,
+  40.97886569797993
+ ],
+ "step_time_ms_mean": 59.94721812506517,
+ "throughput_tokens_per_s": [
+  167298.82082031207,
+  400290.841359946,
+  399815.8494857425
+ ],
+ "throughput_tokens_per_s_mean": 322468.50388866686,
+ "tokens_per_step": 16384,
+ "loss_series": [
+  9.176740646362305,
+  9.171152114868164,
+  9.151344299316406
+ ],
+ "max_memory_bytes": 2362500096,
+ "power": {
+  "status": "absent"
+ }
+}
